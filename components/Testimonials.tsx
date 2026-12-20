@@ -12,12 +12,6 @@ export default function Testimonials() {
       author: 'Elana T.',
       role: 'Colleague',
     },
-    {
-      id: 3,
-      content: '[Testimonial content to be added]',
-      author: '[Client Name]',
-      role: '[Role/Organization]',
-    },
   ]
 
   return (
@@ -28,21 +22,18 @@ export default function Testimonials() {
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-black mb-3 sm:mb-4 break-words">
             What People Say
           </h2>
-          <p className="text-lg sm:text-xl text-gray-700">
-            Stories of transformation
-          </p>
         </div>
 
         {/* Testimonials Grid */}
-        <div className="grid md:grid-cols-3 gap-6 sm:gap-8 w-full">
-          {testimonials.map((testimonial, index) => (
+        <div className="grid md:grid-cols-2 gap-6 sm:gap-8 w-full">
+          {testimonials.map((testimonial) => (
             <div
               key={testimonial.id}
-              className="bg-gray-light rounded-xl p-6 sm:p-10 shadow-lg hover:shadow-xl transition-shadow w-full"
+              className="bg-gray-light rounded-xl p-6 sm:p-10 shadow-lg w-full"
             >
               {/* Quote Icon */}
               <svg
-                className="w-8 h-8 sm:w-10 sm:h-10 text-primary/30 mb-4 sm:mb-6"
+                aria-hidden="true" className="w-8 h-8 sm:w-10 sm:h-10 text-primary/30 mb-4 sm:mb-6"
                 fill="currentColor"
                 viewBox="0 0 32 32"
               >
@@ -50,25 +41,21 @@ export default function Testimonials() {
               </svg>
 
               {/* Content */}
-              <div
+              <blockquote
                 className="text-gray-700 text-[1.0625rem] sm:text-[1.125rem] leading-[1.7] sm:leading-[1.8] mb-6 sm:mb-8 italic max-w-[700px] mx-auto px-2"
-                dangerouslySetInnerHTML={{ __html: `"${testimonial.content}"` }}
-              />
+              >
+                {testimonial.content.split('<br /><br />').map(paragraph =>
+                  <p className="mb-4" key={paragraph}>{paragraph}</p>
+                )}
+              </blockquote>
 
               {/* Author */}
               <div className="border-t-2 border-primary/20 pt-4 sm:pt-6 max-w-[700px] mx-auto">
                 <p className="font-bold text-black text-sm sm:text-base break-words">{testimonial.author}</p>
-                <p className="text-primary text-xs sm:text-sm">{testimonial.role}</p>
+                <p className="text-primary-dark">{testimonial.role}</p>
               </div>
             </div>
           ))}
-        </div>
-
-        {/* Note for editing */}
-        <div className="mt-6 sm:mt-8 p-4 bg-accent/10 rounded-lg text-center">
-          <p className="text-gray-600 text-xs sm:text-sm">
-            <strong>Note:</strong> Testimonials are placeholders. Edit this component to add real testimonials at components/Testimonials.tsx
-          </p>
         </div>
       </div>
     </section>

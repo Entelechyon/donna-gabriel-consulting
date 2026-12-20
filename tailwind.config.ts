@@ -11,11 +11,11 @@ const config: Config = {
       colors: {
         primary: {
           DEFAULT: '#1A9B8E',
-          dark: '#147a70',
+          dark: '#10635B',
         },
         accent: {
           DEFAULT: '#F7941D',
-          dark: '#d67f17',
+          dark: '#A34E00',
         },
         gray: {
           light: '#F5F5F5',

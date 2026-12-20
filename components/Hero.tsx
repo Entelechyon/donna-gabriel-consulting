@@ -1,63 +1,33 @@
-'use client'
-
 import Image from 'next/image'
-import { scrollToSection } from '@/lib/utils'
 import CalendlyButton from './CalendlyButton'
 
 export default function Hero() {
-  const handleLearnMore = () => {
-    scrollToSection('about')
-  }
-
   return (
-    <section className="pt-20 pb-12 sm:pt-24 md:pt-28 md:pb-16 bg-white relative overflow-hidden min-h-[600px] sm:min-h-[650px] md:min-h-[700px] flex items-center w-full">
-      {/* Decorative teal accent */}
-      <div className="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-primary/5 to-transparent -z-10" />
-
-      <div className="container-custom">
-        <div className="grid md:grid-cols-2 gap-6 sm:gap-8 md:gap-12 items-center">
-          {/* Hero Image - Shows FIRST on mobile, SECOND on desktop */}
-          <div className="relative h-[300px] sm:h-[350px] md:h-[450px] lg:h-[500px] w-full rounded-2xl overflow-hidden shadow-2xl bg-black order-1 md:order-2">
-            <Image
-              src="/images/hero.webp"
-              alt="Donna Gabriel - Motivational Speaker and Coach"
-              fill
-              className="object-contain"
-              priority
-              sizes="(max-width: 640px) 100vw, (max-width: 768px) 100vw, 50vw"
-              quality={85}
-            />
-          </div>
-
-          {/* Text Content - Shows SECOND on mobile, FIRST on desktop */}
-          <div className="space-y-4 sm:space-y-5 md:space-y-6 w-full order-2 md:order-1">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-black leading-tight break-words">
-              Donna Gabriel
-            </h1>
-
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-accent break-words">
-              Get Donna Get Moving!
-            </h2>
-
-            <p className="text-base sm:text-lg md:text-xl text-gray-700 leading-relaxed">
-              Helping individuals and organisations find their flourish through purposeful change and personal growth
-            </p>
-
-            {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-2 sm:pt-4 w-full">
-              <CalendlyButton className="w-full sm:w-auto bg-accent hover:bg-accent-dark text-white px-6 sm:px-8 py-3 sm:py-4 rounded-lg font-semibold text-base sm:text-lg transition-colors">
-                Book a Discovery Call
-              </CalendlyButton>
-
-              <button
-                onClick={handleLearnMore}
-                className="w-full sm:w-auto border-2 border-primary text-primary hover:bg-primary hover:text-white px-6 sm:px-8 py-3 sm:py-4 rounded-lg font-semibold text-base sm:text-lg transition-colors"
-              >
-                Learn More
-              </button>
-            </div>
-          </div>
+    <section className="container-custom grid md:grid-cols-2 gap-8 lg:gap-16 items-center py-8 sm:py-12 lg:py-16">
+      <div>
+        <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight">
+          Donna Gabriel
+        </h1>
+        <p className="text-accent-dark font-bold text-xl sm:text-2xl lg:text-3xl mt-3">
+          Get Donna Get Moving!
+        </p>
+        <p className="text-lg sm:text-xl lg:text-2xl mt-5 text-gray-800 leading-relaxed">
+          I run social and relationship training and events for neurodiverse adults in Melbourne.
+        </p>
+        <p className="mt-4 text-gray-700">
+          Want to talk through your options? Choose a time for a free 30-minute phone call.
+        </p>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 mt-5">
+          <CalendlyButton className="primary-button w-full sm:w-auto">Book a discovery call</CalendlyButton>
+          <a href="/after-hours" className="text-link w-full justify-center sm:w-auto">
+            Explore After Hours Events
+          </a>
         </div>
+      </div>
+      <div className="relative aspect-square rounded-2xl overflow-hidden shadow-xl bg-black max-w-[500px] w-full mx-auto">
+        <Image src="/images/hero.webp" alt="Donna Gabriel" fill className="object-cover"
+          sizes="(max-width: 540px) 94vw, (max-width: 767px) 500px, (max-width: 1100px) 46vw, 500px"
+          priority />
       </div>
     </section>
   )

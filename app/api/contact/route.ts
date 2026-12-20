@@ -1,58 +1,35 @@
 import { NextRequest, NextResponse } from 'next/server'
 import nodemailer from 'nodemailer'
+import { enquiryMail, mailSettings } from '@/lib/contact-mail'
+import { validateEnquiry } from '@/lib/enquiry'
+import { EMAIL } from '@/lib/site'
 
 export async function POST(request: NextRequest) {
+  if (request.headers.get('content-type')?.split(';')[0].trim() !== 'application/json') {
+    return NextResponse.json({ error: 'Expected a JSON enquiry.' }, { status: 415 })
+  }
+  if (Number(request.headers.get('content-length')) > 32_768) {
+    return NextResponse.json({ error: 'Message too large.' }, { status: 413 })
+  }
+  const { values, errors } = validateEnquiry(await request.json().catch(() => null))
+  if (Object.keys(errors).length) {
+    return NextResponse.json({ errors }, { status: 400 })
+  }
+
+  const settings = mailSettings(process.env, EMAIL)
+  const unavailable = () => NextResponse.json(
+    { error: 'We could not confirm delivery. Please email Donna directly.' },
+    { status: 503 }
+  )
+  if (!settings) return unavailable()
+
   try {
-    const { name, email, phone, service, message } = await request.json()
-
-    // Validate required fields
-    if (!name || !email || !service || !message) {
-      return NextResponse.json(
-        { error: 'Missing required fields' },
-        { status: 400 }
-      )
-    }
-
-    // Create transporter (you'll need to configure this with your email service)
-    // For production, use services like SendGrid, AWS SES, or configure SMTP
-    const transporter = nodemailer.createTransport({
-      host: process.env.EMAIL_HOST,
-      port: parseInt(process.env.EMAIL_PORT || '587'),
-      secure: process.env.EMAIL_SECURE === 'true',
-      auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS,
-      },
-    })
-
-    // Email to Donna
-    const mailOptions = {
-      from: process.env.EMAIL_FROM || email,
-      to: process.env.EMAIL_TO || 'donna@donnagabriel.com.au',
-      subject: `New Contact Form Submission - ${service}`,
-      html: `
-        <h2>New Contact Form Submission</h2>
-        <p><strong>Name:</strong> ${name}</p>
-        <p><strong>Email:</strong> ${email}</p>
-        <p><strong>Phone:</strong> ${phone || 'Not provided'}</p>
-        <p><strong>Service Interest:</strong> ${service}</p>
-        <p><strong>Message:</strong></p>
-        <p>${message}</p>
-      `,
-    }
-
-    // Send email
-    await transporter.sendMail(mailOptions)
-
-    return NextResponse.json(
-      { message: 'Email sent successfully' },
-      { status: 200 }
-    )
-  } catch (error) {
-    console.error('Contact form error:', error)
-    return NextResponse.json(
-      { error: 'Failed to send email' },
-      { status: 500 }
-    )
+    const transport = nodemailer.createTransport(settings.transport)
+    const result = await transport.sendMail(enquiryMail(settings, values))
+    if (!result.accepted.length) return unavailable()
+    return NextResponse.json({ sent: true })
+  } catch {
+    // SMTP errors can include personal details. Do not log or return them.
+    return unavailable()
   }
 }

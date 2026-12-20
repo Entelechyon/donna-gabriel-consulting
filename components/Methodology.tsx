@@ -5,10 +5,10 @@ export default function Methodology() {
       title: 'Self-Regulation',
       subtitle: 'Finding Your Rhythm',
       description:
-        'Ground yourself. Develop awareness of your emotions, thoughts, and actions. Learn to steady the inner waters so you can respond rather than react.',
+        'Notice how you feel. What helps you pause and decide how to respond?',
       keywords: ['Presence', 'Stability', 'Balance'],
       icon: (
-        <svg className="w-16 h-16 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <svg className="w-16 h-16 text-primary-dark" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <circle cx="12" cy="12" r="10" strokeWidth="2" />
           <path strokeWidth="2" d="M12 6v12M6 12h12" />
         </svg>
@@ -19,10 +19,10 @@ export default function Methodology() {
       title: 'Self-Liberation',
       subtitle: 'Breaking the Limits',
       description:
-        'Release old patterns, expectations, and constraints. Step out of what holds you back, making conscious choices to claim your independence.',
+        'Think about a habit or expectation that gets in your way. Which choices would you like to make for yourself?',
       keywords: ['Freedom', 'Empowerment', 'Release'],
       icon: (
-        <svg className="w-16 h-16 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <svg className="w-16 h-16 text-primary-dark" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path strokeWidth="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
         </svg>
       ),
@@ -32,10 +32,10 @@ export default function Methodology() {
       title: 'Self-Reimagination',
       subtitle: 'Expanding Possibility',
       description:
-        'With freedom comes creativity. Redesign your vision of self and future. Reimagine who you are becoming and what\'s possible.',
+        'Picture a change you would like to make. What is one small step you could try?',
       keywords: ['Purpose', 'Creativity', 'Vision'],
       icon: (
-        <svg className="w-16 h-16 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <svg className="w-16 h-16 text-primary-dark" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path
             strokeWidth="2"
             d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3z"
@@ -55,32 +55,32 @@ export default function Methodology() {
             Find Your Flourish
           </h2>
           <p className="text-lg sm:text-xl text-gray-700 max-w-3xl mx-auto px-4">
-            My Three-Step Process for Growth
+            Donna’s three-step approach
           </p>
         </div>
 
         {/* Steps Grid */}
-        <div className="grid md:grid-cols-3 gap-6 sm:gap-8 mb-10 sm:mb-12 w-full">
-          {steps.map((step, index) => (
+        <div className="grid lg:grid-cols-3 gap-6 sm:gap-8 mb-10 sm:mb-12 w-full">
+          {steps.map((step) => (
             <div
               key={step.number}
-              className="bg-white rounded-xl p-6 sm:p-8 shadow-lg hover:shadow-xl transition-shadow w-full"
+              className="bg-white rounded-xl p-6 sm:p-8 shadow-lg w-full"
             >
               {/* Icon */}
-              <div className="mb-4 sm:mb-6 flex justify-center">{step.icon}</div>
+              <div aria-hidden="true" className="mb-4 sm:mb-6 flex justify-center">{step.icon}</div>
 
               {/* Title */}
               <div className="text-center mb-4 sm:mb-6">
                 <h3 className="text-xl sm:text-2xl font-bold text-black mb-2 break-words">
                   {step.title}
                 </h3>
-                <p className="text-primary font-semibold text-base sm:text-lg">
-                  → {step.subtitle}
+                <p className="text-primary-dark font-semibold text-base sm:text-lg">
+                  {step.subtitle}
                 </p>
               </div>
 
               {/* Description */}
-              <p className="text-gray-700 leading-relaxed mb-5 sm:mb-6 text-center text-sm sm:text-base">
+              <p className="text-gray-700 leading-relaxed mb-5 sm:mb-6 text-left text-base">
                 {step.description}
               </p>
 
@@ -89,7 +89,7 @@ export default function Methodology() {
                 {step.keywords.map((keyword) => (
                   <span
                     key={keyword}
-                    className="px-3 py-1 bg-primary/10 text-primary rounded-full text-xs sm:text-sm font-medium"
+                    className="px-3 py-1 bg-primary/10 text-primary-dark rounded-full text-xs sm:text-sm font-medium"
                   >
                     {keyword}
                   </span>
@@ -102,7 +102,7 @@ export default function Methodology() {
         {/* Bottom Text */}
         <div className="text-center">
           <p className="text-base sm:text-lg text-gray-700 max-w-3xl mx-auto border-t-2 border-primary/20 pt-6 sm:pt-8 px-4">
-            This framework underpins everything I do — from one-on-one coaching to large-scale events.
+            Donna uses this approach in coaching, workshops and events.
           </p>
         </div>
       </div>

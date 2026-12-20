@@ -18,9 +18,9 @@ export default function About() {
               src="/images/speaking.webp"
               alt="Donna Gabriel presenting"
               fill
-              className="object-contain scale-110"
+              className="object-contain"
               loading="lazy"
-              sizes="(max-width: 640px) 100vw, (max-width: 768px) 100vw, 50vw"
+              sizes="(max-width: 767px) 95vw, (max-width: 1200px) 44vw, 540px"
               quality={85}
             />
           </div>
@@ -31,17 +31,14 @@ export default function About() {
               About Donna
             </h2>
 
-            <div className="space-y-3 sm:space-y-4 text-gray-700 text-base sm:text-lg leading-relaxed">
+            <div className="space-y-4 text-gray-700 text-base sm:text-lg">
               <p>
-                Donna Gabriel is a lifelong educator, presenter, and dynamic coach who brings energy, creativity, and purpose to every interaction. With qualifications in education, drama, dance, and relationship coaching, Donna has spent decades helping people find their confidence and voice.
+                Donna is an educator, coach and presenter in Melbourne. She runs DGC Training &amp; Events
+                and After Hours Events for neurodiverse adults.
               </p>
-
               <p>
-                Whether working one-on-one, facilitating workshops, or speaking to large audiences, Donna creates spaces where people feel safe to explore, grow, and flourish. Her approach blends creative expression with practical tools, making transformation accessible and sustainable.
-              </p>
-
-              <p>
-                From boardrooms to classrooms, dancefloors to auditoriums, Donna meets people where they are and motivates insight into action.
+                Her background is in education, drama, dance and relationship coaching.
+                She also works with individuals, schools, community groups and organisations.
               </p>
             </div>
 
@@ -51,10 +48,10 @@ export default function About() {
                 {credentials.map((credential, index) => (
                   <div
                     key={index}
-                    className="flex items-center space-x-2 text-primary font-medium"
+                    className="flex items-center space-x-2 text-primary-dark font-medium"
                   >
                     <svg
-                      className="w-5 h-5 flex-shrink-0"
+                      aria-hidden="true" className="w-5 h-5 flex-shrink-0"
                       fill="currentColor"
                       viewBox="0 0 20 20"
                     >

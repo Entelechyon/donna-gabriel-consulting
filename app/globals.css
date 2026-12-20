@@ -3,71 +3,60 @@
 @tailwind utilities;
 
 @layer base {
-  /* Prevent horizontal overflow on mobile */
   html {
-    scroll-behavior: smooth;
-    overflow-x: hidden;
-    width: 100%;
+    scroll-padding-top: 1rem;
   }
-
+  @screen lg {
+    html { scroll-padding-top: 6rem; }
+  }
   body {
-    @apply font-sans text-black bg-white;
-    overflow-x: hidden;
-    width: 100%;
-    position: relative;
+    @apply bg-white text-gray;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
   }
-
-  /* Ensure all elements respect viewport */
-  * {
-    box-sizing: border-box;
+  h1, h2, h3 { text-wrap: balance; }
+  p { max-width: 68ch; }
+  .text-center p { margin-inline: auto; }
+  :focus-visible {
+    outline: 3px solid #121212;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px white, 0 0 0 7px white;
   }
-
-  /* Fix images to be responsive */
-  img {
-    max-width: 100%;
-    height: auto;
-  }
-
-  /* Prevent text overflow */
-  p, h1, h2, h3, h4, h5, h6 {
-    word-wrap: break-word;
-    overflow-wrap: break-word;
+  :where(a, button, input, textarea, select, summary) { scroll-margin-block: 1rem; }
+  @media (forced-colors: active) {
+    :focus-visible { outline-color: Highlight; }
   }
 }
 
-@layer utilities {
-  .section-padding {
-    @apply px-4 sm:px-6 md:px-12 lg:px-24 py-12 sm:py-16 md:py-24;
+@layer components {
+  .section-padding { @apply py-10 sm:py-14 lg:py-20; }
+  .container-custom { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-12; }
+  .section-title { @apply font-bold text-3xl sm:text-4xl lg:text-5xl text-black; }
+  .primary-button, .secondary-button {
+    @apply inline-flex items-center justify-center min-h-12 px-5 py-3 text-center rounded-lg font-semibold;
   }
-
-  .container-custom {
-    @apply max-w-7xl mx-auto w-full px-4 sm:px-6;
+  .primary-button { @apply bg-accent text-gray hover:underline underline-offset-4; }
+  .secondary-button { @apply bg-primary-dark text-white hover:underline underline-offset-4; }
+  .text-link {
+    @apply inline-flex items-center min-h-12 max-w-full text-primary-dark font-semibold underline underline-offset-4 hover:decoration-2;
   }
+  footer .text-link { @apply text-white font-normal; }
+  .reading { @apply container-custom max-w-3xl py-10 sm:py-16; }
+  .reading h1 { @apply text-4xl sm:text-5xl font-bold text-black; }
+  .reading h2 { @apply mt-8 mb-3 text-2xl font-bold text-black; }
+  .reading p + p { @apply mt-4; }
 }
 
-/* Custom Calendly styles */
-.calendly-inline-widget {
-  min-width: 320px;
-  height: 700px;
-  width: 100%;
-}
-
-/* Mobile Calendly optimization */
-@media (max-width: 768px) {
-  .calendly-inline-widget {
-    min-width: 100%;
-    height: 600px;
-  }
-}
-
-/* Respect user's motion preferences */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  *, *::before, *::after {
     scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
   }
+}
+
+@layer components {
+  main details { @apply border-b border-gray-300 pb-3; }
+  main summary { @apply py-4 cursor-pointer font-semibold text-primary-dark text-lg; }
+  main details p + p { @apply mt-3; }
 }
