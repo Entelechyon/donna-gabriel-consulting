@@ -1,25 +1,21 @@
-# Release checks
+# Review and release
 
-## Before making a preview public
+## While the current site is live
 
-- Confirm the displayed credentials, existing group photo permission and the published business details with Donna. Review the privacy notice against actual access, retention and deletion practices.
-- Check the discovery link on a phone. Confirm the appointment length, fee, time zone, notice period and holiday availability in Calendly. No calendar is loaded on a site visit.
-- Check email-only contact with JavaScript off. To enable the form, follow [the mail checklist](docs/contact.md), including an authorised inbox test.
-- Test keyboard navigation, Escape from the mobile menu, the skip link, visible focus, reduced motion and 200% zoom. Check 320, 375, 768 and 1440 CSS pixels. Ask people who use the site to try finding an event, asking about access and changing an answer after a form error.
-- Review the logo, social preview and page titles on the built site. Rerun PageSpeed Insights on the deployed homepage and events page. Check the sitemap in Search Console. If HTML verification is needed, set GOOGLE_SITE_VERIFICATION to the real token before building.
+- [ ] Close Christmas Day and other unavailable dates in the existing scheduler. Check for existing appointments. Website changes cannot block a public calendar link.
+- [ ] Confirm Donna’s availability, the format and duration of the training and workshop conversations, and her calendar for conflicts. Follow the [Cal.com guide](docs/cal.md) to block Victorian holidays and test the three hosted links.
+- [ ] Verify the [Resend sending domain and preview inbox](docs/contact.md). Test receipt and Reply with synthetic details. Keep the direct email option available.
+- [ ] Check current business details, credentials, consent for existing photos, and the privacy notice with Donna. The Brooke L. and Elana T. quotes are approved.
 
-## Web domain handover
+## Review the preview
 
-The canonical destination is https://www.donnagabriel.com. The existing .com apex already forwards there. The .com.au redirect in next.config.js can only run when the request reaches this app.
+- [ ] Follow the [event update instructions](README.md#update-after-hours) with Donna’s 2027 flyer. Confirm venue, access, date, Melbourne start and end times, price, inclusions, cancellation terms and the correct public booking link before publishing them.
+- [ ] Check the entrance, travel, arrival, room, sound, lighting, break and departure guidance with the venue. Leave any unknowns pending. Check photo permission and alternative text.
+- [ ] Try finding an event, choosing first-visit questions, opening an email draft, printing the guide and recovering from a form error. Ask visitors for feedback on the wording. Check phone, keyboard, screen reader, zoom, reduced motion and JavaScript-off use.
+- [ ] Verify headings, links, focus, social card, favicon, sitemap and robots. Test 320, 375, 768, 1024 and 1440 CSS pixels. Run the tests in the README.
 
-1. Confirm who hosts the .com.au website, DNS and incoming mail. Record existing web records and the rollback values. Check whether an MX target or mail client points to the apex address before replacing it.
-2. Prefer HTTPS forwarding at the current host if it supports both .com.au names and preserves paths and query strings. Otherwise attach both names to the existing Vercel project after approval. Use its current web DNS instructions and validate TLS on both names.
-3. Leave mail routing, SPF, DKIM, DMARC and nameservers intact. If a mail service depends on the old web address, resolve that dependency with the mail host before a cutover.
-4. Check both bare and www hostnames over HTTP and HTTPS. Test the homepage and /after-hours?ref=flyer through to a 200 response on the canonical site. Verify email independently with permission. Restore the previous web settings if delivery or routing changes unexpectedly.
+## Only after release approval
 
-## Each After Hours event
-
-- Confirm the date and Melbourne start and end times, venue and suburb, entrance and transport, step-free route, toilets, lighting, sound and quieter space. Record what happens on arrival and whether a guest or support worker needs their own ticket.
-- Check the total AUD price, inclusions, refund and cancellation terms, capacity and booking cut-off. Link to the matching Square checkout only after confirming how a paid place reaches the attendance list. Keep a way to ask a question by email.
-- Publish the details as text. A flyer image alone cannot replace them. Link each dated event to its own page, add matching Event metadata and sitemap entry and take down stale purchase links. Keep the enquiry option between listings.
-- Never imply ordinary tickets are NDIS funded. Confirm any separately invoiced supports and plan-manager process with Donna. Review the current NDIA guidance linked in the FAQ.
+- [ ] Set the verified Production variables and release the approved revision. Confirm the public links, bookings and delivery to Donna’s inbox. Account for existing appointments before retiring the old links.
+- [ ] Once the destination pages return 200, [redirect both Australian addresses](docs/redirect.md) and verify the result. Keep the existing email routing.
+- [ ] Check PageSpeed Insights for the homepage and After Hours. Submit the sitemap in Search Console. If needed, use the actual `GOOGLE_SITE_VERIFICATION` token before rebuilding.

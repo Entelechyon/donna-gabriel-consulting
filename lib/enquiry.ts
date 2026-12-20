@@ -4,7 +4,7 @@ export const topics = [
   '1:1 Coaching',
   'Workshops',
   'Speaking',
-  'Discovery call',
+  'Have a chat with Donna',
   'General Enquiry',
 ]
 

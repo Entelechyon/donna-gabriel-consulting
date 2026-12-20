@@ -15,12 +15,12 @@ export default function Testimonials() {
   ]
 
   return (
-    <section className="section-padding bg-white w-full">
+    <section className="section-padding bg-mist">
       <div className="container-custom">
         {/* Header */}
-        <div className="text-center mb-12 sm:mb-14 md:mb-16">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-black mb-3 sm:mb-4 break-words">
-            What People Say
+        <div className="mb-7 lg:mb-10">
+          <h2 className="section-title">
+            What people say
           </h2>
         </div>
 
@@ -29,11 +29,11 @@ export default function Testimonials() {
           {testimonials.map((testimonial) => (
             <div
               key={testimonial.id}
-              className="bg-gray-light rounded-xl p-6 sm:p-10 shadow-lg w-full"
+              className="panel flex flex-col"
             >
               {/* Quote Icon */}
               <svg
-                aria-hidden="true" className="w-8 h-8 sm:w-10 sm:h-10 text-primary/30 mb-4 sm:mb-6"
+                aria-hidden="true" className="w-7 h-7 text-primary-dark mb-4 sm:mb-6"
                 fill="currentColor"
                 viewBox="0 0 32 32"
               >
@@ -42,7 +42,7 @@ export default function Testimonials() {
 
               {/* Content */}
               <blockquote
-                className="text-gray-700 text-[1.0625rem] sm:text-[1.125rem] leading-[1.7] sm:leading-[1.8] mb-6 sm:mb-8 italic max-w-[700px] mx-auto px-2"
+                className="text-gray-700 text-base lg:text-lg leading-relaxed mb-4"
               >
                 {testimonial.content.split('<br /><br />').map(paragraph =>
                   <p className="mb-4" key={paragraph}>{paragraph}</p>
@@ -50,8 +50,8 @@ export default function Testimonials() {
               </blockquote>
 
               {/* Author */}
-              <div className="border-t-2 border-primary/20 pt-4 sm:pt-6 max-w-[700px] mx-auto">
-                <p className="font-bold text-black text-sm sm:text-base break-words">{testimonial.author}</p>
+              <div className="border-t border-primary/20 pt-4 mt-auto">
+                <p className="font-bold text-black break-words">{testimonial.author}</p>
                 <p className="text-primary-dark">{testimonial.role}</p>
               </div>
             </div>

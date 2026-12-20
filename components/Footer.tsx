@@ -4,7 +4,7 @@ export default function Footer() {
   return (
     <footer className="bg-gray text-white py-10">
       <div className="container-custom">
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="grid lg:grid-cols-3 gap-6">
           <div>
             <p className="text-xl font-semibold">Donna Gabriel Consulting</p>
             <p className="mt-2">Melbourne, Victoria</p>
@@ -13,7 +13,7 @@ export default function Footer() {
           </div>
           <nav aria-label="Footer">
             <ul>
-              {[...links, { name: 'Privacy', href: '/privacy' }].map(({ href, name }) =>
+              {[...links, { name: 'Contact Donna', href: '/#contact' }, { name: 'Privacy', href: '/privacy' }].map(({ href, name }) =>
                 <li key={href}><a className="text-link" href={href}>{name}</a></li>
               )}
             </ul>
@@ -27,7 +27,7 @@ export default function Footer() {
             </ul>
           </div>
         </div>
-        <p className="border-t border-white/30 mt-8 pt-6 text-sm">© {new Date().getFullYear()} Donna Gabriel Consulting</p>
+        <p className="border-t border-white/30 mt-8 pt-6 text-base">© {new Date().getFullYear()} Donna Gabriel Consulting</p>
       </div>
     </footer>
   )

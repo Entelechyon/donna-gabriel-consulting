@@ -2,11 +2,11 @@ import Funding from './Funding'
 
 export default function Questions() {
   return (
-    <section className="container-custom max-w-3xl pb-12" aria-labelledby="questions">
+    <section className="container-custom max-w-3xl section-padding" aria-labelledby="questions">
       <h2 id="questions" className="section-title mb-6">Common questions</h2>
       <details>
-        <summary>What happens on a discovery call?</summary>
-        <p>It’s a free 30-minute phone call with Donna. Choose a time on Calendly to ask about training, coaching or events. For an event place, ask about that event separately.</p>
+        <summary>What’s the free chat for?</summary>
+        <p>It’s a free 30-minute phone call with Donna. You can ask about training, coaching or events. For an event place, ask about that event separately.</p>
       </details>
       <details>
         <summary>Can I ask a question without a phone call?</summary>

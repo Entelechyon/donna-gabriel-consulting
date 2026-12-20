@@ -9,6 +9,7 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        mist: '#F2F8F7',
         primary: {
           DEFAULT: '#1A9B8E',
           dark: '#10635B',

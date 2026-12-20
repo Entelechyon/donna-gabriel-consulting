@@ -1,35 +1,28 @@
 import { mailSettings } from '@/lib/contact-mail'
 import { EMAIL } from '@/lib/site'
-import CalendlyButton from './CalendlyButton'
+import BookingLink from './BookingLink'
 import ContactForm from './ContactForm'
 
 export default function Contact() {
-  const canSend = Boolean(mailSettings(process.env, EMAIL))
-
+  const canSend = Boolean(mailSettings(process.env))
   return (
-    <section id="contact" className="section-padding bg-gray-light" aria-labelledby="contact-title">
-      <div className="container-custom">
-        <h2 id="contact-title" className="section-title text-center mb-8">Contact Donna</h2>
-        <div className="grid lg:grid-cols-2 gap-6 lg:gap-10 items-start max-w-5xl mx-auto">
-          {canSend && <ContactForm />}
-          <div className={canSend ? 'grid gap-6' : 'contents'}>
-            <div className="min-w-0 space-y-4 bg-white rounded-xl p-5 sm:p-8 shadow-md">
-              <h3 className="text-2xl font-bold">Email Donna</h3>
-              <p>Ask about the next event, training or anything you need to know before you decide.</p>
-              <a className="text-link [overflow-wrap:anywhere]" href={`mailto:${EMAIL}`}>{EMAIL}</a>
-              <p>Open the link in your email app or copy the address. Send your message from your own inbox.</p>
-              <p>
-                Helping someone else? Ask their permission first and use your own contact details.
-                Please leave out medical, NDIS plan and card details.{' '}
-                <a className="text-link" href="/privacy">Privacy</a>
-              </p>
-            </div>
-            <div className="min-w-0 space-y-4 bg-white rounded-xl p-5 sm:p-8 shadow-md">
-              <h3 className="text-2xl font-bold">Prefer to talk?</h3>
-              <CalendlyButton className="secondary-button">Book a discovery call</CalendlyButton>
-            </div>
-          </div>
+    <section id="contact" className="section-padding bg-mist" aria-labelledby="contact-title">
+      <div className="container-custom grid gap-7 lg:gap-16 lg:grid-cols-2 items-start">
+        <div>
+          <h2 id="contact-title" className="section-title">Contact Donna</h2>
+          <p className="lead mt-4">Ask about training, an event or anything you need to know before you decide.</p>
+          <a className="text-link mt-2 text-lg" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          <p className="text-gray-700 mt-2">Select the address to open your email app, or copy it into a new message.</p>
+          <p className="text-gray-700 mt-3">Please leave out medical information, NDIS plan numbers and card details.</p>
+          <a className="text-link" href="/privacy">How your information is used</a>
         </div>
+        {canSend ? <ContactForm /> : (
+          <div className="panel">
+            <h3 className="text-2xl font-bold">Prefer a phone call?</h3>
+            <p className="mt-3 mb-5">Arrange a free 30-minute chat with Donna about what you’re looking for.</p>
+            <BookingLink type="chat" className="secondary-button" />
+          </div>
+        )}
       </div>
     </section>
   )

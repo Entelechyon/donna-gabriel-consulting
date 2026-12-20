@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   ...pageMetadata(
     '/',
     'Donna Gabriel | Social & relationship training in Melbourne',
-    'Explore social events and relationship training for neurodiverse adults in Melbourne. Find After Hours Events or book a discovery call with Donna Gabriel.',
+    'Explore social events and relationship training for neurodiverse adults in Melbourne. Find After Hours Events or arrange a free chat with Donna Gabriel.',
   ),
   ...(process.env.GOOGLE_SITE_VERIFICATION && {
     verification: { google: process.env.GOOGLE_SITE_VERIFICATION },

@@ -1,14 +1,20 @@
 import Image from 'next/image'
+import Icon from './Icon'
 
 export default function Community() {
   return (
-    <section className="relative bg-primary-dark">
-      <Image src="/images/community1.webp" alt="" fill className="object-cover opacity-[0.15]"
-        sizes="100vw" loading="lazy" quality={75} />
-      <div className="relative container-custom text-center text-white py-16 sm:py-24 lg:py-32">
-        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">After Hours Events</h2>
-        <p className="text-lg sm:text-xl">Coming for the first time? Find out what to ask about the venue, access and bringing someone with you.</p>
-        <a className="primary-button mt-6" href="/after-hours">Plan your first visit</a>
+    <section className="bg-primary-dark text-white">
+      <div className="container-custom grid md:grid-cols-2 items-center gap-6 lg:gap-14 py-9 md:py-14">
+        <div>
+          <h2 className="section-title">Your first After Hours event</h2>
+          <p className="mt-4 text-lg">Wondering where to go, how loud it might be or whether you can take a break? Start with the first-visit guide.</p>
+          <a className="primary-button mt-6" href="/after-hours/first-visit">
+            Plan your first visit <Icon name="arrow" />
+          </a>
+        </div>
+        <Image src="/images/community1.webp" alt="Donna with a group at a DGC community event"
+          width={2400} height={1043} sizes="(max-width: 767px) 92vw, (max-width: 1280px) 46vw, 564px"
+          className="rounded-2xl w-full" />
       </div>
     </section>
   )

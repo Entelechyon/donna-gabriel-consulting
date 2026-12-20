@@ -32,18 +32,21 @@ test('unconfigured home offers working links without a form, widget or placehold
   const html = data.toString()
   assert.equal(status, 200)
   assert.match(html, /href="mailto:donna@donnagabriel\.com\.au"/)
-  assert.match(html, /href="https:\/\/calendly\.com\/donna-donnagabriel-yy4\/discovery-call"/)
+  for (const title of ['Have a chat with Donna', 'Discuss training', 'Discuss a workshop']) {
+    assert.ok(html.includes(title))
+    assert.ok(html.includes('mailto:donna@donnagabriel.com.au?subject=' + encodeURIComponent(title)))
+  }
   assert.match(html, /href="\/after-hours"/)
   assert.match(html, /Brooke L\./)
   assert.match(html, /Elana T\./)
-  assert.doesNotMatch(html, /<form|<iframe|assets\.calendly|Testimonial content to be added|Testimonials\.tsx|add-your-google/)
+  assert.doesNotMatch(html, /<form|<iframe|calendly|href="https:\/\/cal\.com|Testimonial content to be added|Testimonials\.tsx|add-your-google/)
 })
 
 test('sitemap, canonical pages, event enquiry and privacy are accessible without scripts', async () => {
   const sitemap = (await get('/sitemap.xml')).data.toString()
   assert.doesNotMatch(sitemap, /#/)
   assert.match((await get('/robots.txt')).data.toString(), /https:\/\/www\.donnagabriel\.com\/sitemap.xml/)
-  for (const path of ['/', '/after-hours', '/privacy']) {
+  for (const path of ['/', '/after-hours', '/after-hours/first-visit', '/privacy']) {
     const { status, data } = await get(path)
     assert.equal(status, 200)
     const html = data.toString()
@@ -51,6 +54,13 @@ test('sitemap, canonical pages, event enquiry and privacy are accessible without
     assert.ok(sitemap.includes('<loc>' + url + '</loc>'))
     assert.equal(new URL(html.match(/rel="canonical" href="([^"]+)"/)[1]).href, url)
     assert.equal(html.match(/<h1\b/g).length, 1)
+    assert.doesNotMatch(html, /<iframe|calendly/i)
+    assert.match(html, /href="\/after-hours\/first-visit"/)
+    if (path === '/after-hours/first-visit') {
+      assert.match(html, /Sound and lighting/)
+      assert.match(html, /Open email draft/)
+      assert.equal(html.match(/type="checkbox"/g).length, 6)
+    }
     if (path === '/after-hours') {
       assert.match(html, /facebook\.com\/AfterHoursEventsMelbourne/)
       assert.match(html, /mailto:donna@donnagabriel\.com\.au\?subject=/)
@@ -66,4 +76,8 @@ test('the icon and social card are PNGs with the advertised sizes', async () => 
     assert.equal(data.readUInt32BE(16), width)
     assert.equal(data.readUInt32BE(20), height)
   }
+})
+
+test('no custom booking page or retired scheduling widget', async () => {
+  assert.equal((await get('/book')).status, 404)
 })
