@@ -1,27 +1,27 @@
-import Navigation from '@/components/Navigation'
-import Hero from '@/components/Hero'
 import About from '@/components/About'
-import Methodology from '@/components/Methodology'
-import Services from '@/components/Services'
-import Community from '@/components/Community'
-import Testimonials from '@/components/Testimonials'
+import Beyond from '@/components/Beyond'
 import Contact from '@/components/Contact'
-import Footer from '@/components/Footer'
-import ChatbotWidget from '@/components/ChatbotWidget'
+import Families from '@/components/Families'
+import Faq from '@/components/Faq'
+import FirstTime from '@/components/FirstTime'
+import Hero from '@/components/Hero'
+import Programs from '@/components/Programs'
+import Voices from '@/components/Voices'
 
+// Order follows the offer: what it is and who it's for, what you get, how it
+// works, why it's safe, who runs it, the questions people ask, then the ask.
 export default function Home() {
   return (
-    <main className="min-h-screen">
-      <Navigation />
+    <>
       <Hero />
+      <Programs />
+      <FirstTime />
+      <Families />
       <About />
-      <Methodology />
-      <Services />
-      <Community />
-      <Testimonials />
+      <Voices />
+      <Beyond />
+      <Faq />
       <Contact />
-      <Footer />
-      <ChatbotWidget />
-    </main>
+    </>
   )
 }

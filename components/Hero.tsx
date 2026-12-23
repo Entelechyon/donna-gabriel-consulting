@@ -1,63 +1,58 @@
-'use client'
-
 import Image from 'next/image'
-import { scrollToSection } from '@/lib/utils'
-import CalendlyButton from './CalendlyButton'
+import Bubbles from './Bubbles'
+import { benefits } from '@/content/site'
 
 export default function Hero() {
-  const handleLearnMore = () => {
-    scrollToSection('about')
-  }
-
   return (
-    <section className="pt-20 pb-12 sm:pt-24 md:pt-28 md:pb-16 bg-white relative overflow-hidden min-h-[600px] sm:min-h-[650px] md:min-h-[700px] flex items-center w-full">
-      {/* Decorative teal accent */}
-      <div className="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-primary/5 to-transparent -z-10" />
-
-      <div className="container-custom">
-        <div className="grid md:grid-cols-2 gap-6 sm:gap-8 md:gap-12 items-center">
-          {/* Hero Image - Shows FIRST on mobile, SECOND on desktop */}
-          <div className="relative h-[300px] sm:h-[350px] md:h-[450px] lg:h-[500px] w-full rounded-2xl overflow-hidden shadow-2xl bg-black order-1 md:order-2">
-            <Image
-              src="/images/hero.webp"
-              alt="Donna Gabriel - Motivational Speaker and Coach"
-              fill
-              className="object-contain"
-              priority
-              sizes="(max-width: 640px) 100vw, (max-width: 768px) 100vw, 50vw"
-              quality={85}
-            />
-          </div>
-
-          {/* Text Content - Shows SECOND on mobile, FIRST on desktop */}
-          <div className="space-y-4 sm:space-y-5 md:space-y-6 w-full order-2 md:order-1">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-black leading-tight break-words">
-              Donna Gabriel
-            </h1>
-
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-accent break-words">
-              Get Donna Get Moving!
-            </h2>
-
-            <p className="text-base sm:text-lg md:text-xl text-gray-700 leading-relaxed">
-              Helping individuals and organisations find their flourish through purposeful change and personal growth
-            </p>
-
-            {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-2 sm:pt-4 w-full">
-              <CalendlyButton className="w-full sm:w-auto bg-accent hover:bg-accent-dark text-white px-6 sm:px-8 py-3 sm:py-4 rounded-lg font-semibold text-base sm:text-lg transition-colors">
-                Book a Discovery Call
-              </CalendlyButton>
-
-              <button
-                onClick={handleLearnMore}
-                className="w-full sm:w-auto border-2 border-primary text-primary hover:bg-primary hover:text-white px-6 sm:px-8 py-3 sm:py-4 rounded-lg font-semibold text-base sm:text-lg transition-colors"
-              >
-                Learn More
-              </button>
-            </div>
+    <section className="overflow-hidden bg-teal-mist">
+      <div className="wrap grid items-end gap-6 pt-10 sm:pt-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
+        <div className="pb-4 lg:pb-20">
+          <p className="eyebrow">Melbourne · Since 2012</p>
+          <h1 className="mt-4 text-[2.6rem] font-extrabold sm:text-6xl lg:text-[4.4rem]">
+            Safe social fun for neurodiverse adults.
+          </h1>
+          <p className="lede mt-6">
+            Meet people, have a laugh and grow healthy friendships. Donna Gabriel runs a monthly
+            night out, a weekly social club and a creative day program in Oakleigh and Moorabbin.
+          </p>
+          <div className="mt-8 flex flex-col gap-4 sm:flex-row">
+            <a href="#programs" className="btn btn-primary">
+              Find your program
+            </a>
+            <a href="#contact" className="btn btn-quiet">
+              Talk to Donna
+            </a>
           </div>
         </div>
+
+        <div className="relative mx-auto w-full max-w-[26rem] lg:max-w-none">
+          <Bubbles className="absolute -left-[12%] bottom-[8%] w-[124%] max-w-none" />
+          <p className="absolute left-0 top-[6%] z-10 -rotate-6 font-hand text-[2rem] leading-none text-ink sm:text-[2.4rem] lg:-left-6">
+            Get Donna &amp;
+            <br />
+            get moving!
+          </p>
+          <Image
+            src="/images/donna-mic.webp"
+            alt="Donna Gabriel in a bright pink dress, holding a microphone and smiling"
+            width={568}
+            height={1800}
+            priority
+            sizes="(max-width: 1024px) 40vw, 300px"
+            className="relative ml-auto mr-[12%] block h-[21rem] w-auto object-contain object-bottom sm:h-[26rem] lg:mr-[18%] lg:h-[34rem]"
+          />
+        </div>
+      </div>
+
+      <div className="bg-ink text-white">
+        <ul className="wrap grid gap-x-8 gap-y-7 py-10 sm:grid-cols-2 lg:grid-cols-4">
+          {benefits.map((benefit) => (
+            <li key={benefit.title}>
+              <h2 className="font-display text-2xl font-bold text-orange">{benefit.title}</h2>
+              <p className="mt-2 text-white/85">{benefit.body}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )
