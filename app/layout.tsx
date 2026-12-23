@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Covered_By_Your_Grace, Gabarito, Lexend } from 'next/font/google'
 import Footer from '@/components/Footer'
 import Header from '@/components/Header'
+import { contact } from '@/content/site'
 import { EMAIL, SITE_URL } from '@/lib/site'
 import { pageMetadata } from '@/lib/utils'
 import './globals.css'
@@ -33,12 +34,22 @@ const profile = {
   '@context': 'https://schema.org',
   '@graph': [
     {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      name: 'Donna Gabriel Consulting',
+      alternateName: 'Donna Gabriel',
+      url: `${SITE_URL}/`,
+      publisher: { '@id': `${SITE_URL}/#business` },
+    },
+    {
       '@type': 'Organization',
       '@id': `${SITE_URL}/#business`,
       name: 'Donna Gabriel Consulting',
       url: SITE_URL,
       logo: `${SITE_URL}/images/logo.png`,
       email: EMAIL,
+      telephone: contact.phoneHref.replace('tel:', ''),
+      sameAs: [contact.facebookAhe],
       areaServed: { '@type': 'City', name: 'Melbourne, Victoria, Australia' },
     },
     {
@@ -47,7 +58,7 @@ const profile = {
       url: `${SITE_URL}/#about`,
       image: `${SITE_URL}/images/hero.webp`,
       worksFor: { '@id': `${SITE_URL}/#business` },
-      sameAs: ['https://www.instagram.com/donna_gabriel/', 'https://www.linkedin.com/in/donna-gabriel-34693812/'],
+      sameAs: [contact.instagram, contact.linkedin],
     },
   ],
 }
