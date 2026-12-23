@@ -1,5 +1,12 @@
 # Donna Gabriel Consulting Website
 
+> **December 2026 rebuild.** The site now leads with Donna's three programs for
+> neurodiverse adults. All copy and program facts (days, venues, prices) live in
+> `content/site.ts`. The chatbot was removed. The enquiry form is set up through
+> `.env.local.example`. Sections below this note describe the 2025 build and are
+> out of date where they differ.
+
+
 A professional single-page website for Donna Gabriel Consulting - a motivational speaker, coach, and facilitator based in Melbourne, Australia.
 
 **Tagline:** "Get Donna & Get Moving!"

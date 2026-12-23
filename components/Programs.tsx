@@ -1,0 +1,89 @@
+import Image from 'next/image'
+import { programs, type Program } from '@/content/site'
+
+const accents: Record<Program['id'], { bar: string; chip: string }> = {
+  'after-hours': { bar: 'bg-orange', chip: 'bg-orange-soft' },
+  'social-club': { bar: 'bg-teal', chip: 'bg-teal-mist' },
+  dgcreative: { bar: 'bg-pink', chip: 'bg-pink-soft' },
+}
+
+function Detail({ term, children }: { term: string; children: React.ReactNode }) {
+  return (
+    <div className="grid grid-cols-[4.5rem_1fr] gap-3 border-t border-line py-3">
+      <dt className="font-display font-semibold">{term}</dt>
+      <dd>{children}</dd>
+    </div>
+  )
+}
+
+export default function Programs() {
+  return (
+    <section id="programs" className="section">
+      <div className="wrap">
+        <p className="eyebrow">The programs</p>
+        <h2 className="h2 mt-3">Three ways to join in</h2>
+        <p className="lede mt-4">
+          Each one is guided by Donna. Pick the one that suits you, or come to more than one.
+        </p>
+
+        <div className="mt-10 overflow-hidden rounded-[1.75rem]">
+          <Image
+            src="/images/community1.webp"
+            alt="A big group of people at one of Donna's events, smiling, waving and giving thumbs up"
+            width={2400}
+            height={1043}
+            sizes="(max-width: 1200px) 100vw, 1100px"
+            className="aspect-[4/3] h-auto w-full object-cover sm:aspect-auto"
+          />
+        </div>
+
+        <div className="mt-10 grid gap-7 lg:grid-cols-3">
+          {programs.map((program) => (
+            <article
+              key={program.id}
+              id={program.id}
+              className="flex flex-col overflow-hidden rounded-[1.75rem] border-2 border-ink bg-white"
+            >
+              <div className={`h-3 ${accents[program.id].bar}`} />
+              <div className="flex flex-1 flex-col p-6 sm:p-7">
+                <p className="flex flex-wrap gap-2 font-display text-sm font-semibold">
+                  <span className={`rounded-full px-3 py-1 ${accents[program.id].chip}`}>
+                    {program.tag}
+                  </span>
+                  <span className="rounded-full border border-line px-3 py-1">{program.since}</span>
+                </p>
+                <h3 className="mt-4 text-[1.75rem] font-bold">{program.name}</h3>
+                <p className="mt-1 font-bold text-teal-deep">{program.who}</p>
+                <p className="mt-3">{program.summary}</p>
+
+                <dl className="mt-5">
+                  <Detail term="When">{program.when}</Detail>
+                  <Detail term="Where">{program.where}</Detail>
+                  <Detail term="Cost">{program.cost}</Detail>
+                </dl>
+
+                <div className="border-t border-line pt-4">
+                  <h4 className="font-display font-semibold">Good to know</h4>
+                  <ul className="mt-2 space-y-1.5">
+                    {program.goodToKnow.map((item) => (
+                      <li key={item} className="flex gap-2.5">
+                        <span className={`mt-[0.6em] h-2 w-2 shrink-0 rounded-full ${accents[program.id].bar}`} />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="mt-auto pt-7">
+                  <a href="#contact" data-program={program.id} className="btn btn-primary w-full">
+                    {program.cta}
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
