@@ -52,7 +52,7 @@ export const visit: Stop[] = [
   {
     title: 'When you arrive',
     question: 'Who do I look for? What happens in the first few minutes? Can I watch before joining in?',
-    fact: 'Look for Donna when you come in. Light music will be playing while people arrive. Say hello, pay if you haven’t already, and get a drink from the bar if you’d like one. There’s a whiteboard where you can write a song request. Once most people are here, Donna stops the music to welcome everyone and might start a game. You can watch for as long as you like. Nobody has to join in.', // Check-in, first activity and choice of participation
+    fact: 'Look for Donna or Elana, her main helper, when you come in. Pete and Zane are usually there to help too. Light music will be playing while people arrive. Say hello, pay if you haven’t already, and get a drink from the bar if you’d like one. There’s a whiteboard where you can write a song request. Once most people are here, Donna stops the music to welcome everyone and might start a game. You can watch for as long as you like. Nobody has to join in.', // Check-in, first activity and choice of participation
     photoLabel: 'Welcome area',
     photo: null,
   },
