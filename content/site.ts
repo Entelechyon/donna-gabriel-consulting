@@ -2,25 +2,18 @@
 // change in one place. Program details come from the DGC Table of Services
 // and flyers; confirm prices, days and venues each year before publishing.
 
+import { EMAIL } from '@/lib/site'
+
 export const contact = {
   phoneDisplay: '0414 250 932',
   phoneHref: 'tel:+61414250932',
   smsHref: 'sms:+61414250932',
-  email: 'info@donnagabriel.com.au',
+  email: EMAIL,
   abn: '39 897 178 146',
   facebookAhe: 'https://www.facebook.com/AfterHoursEventsMelbourne',
   linkedin: 'https://www.linkedin.com/in/donna-gabriel-34693812/',
   instagram: 'https://www.instagram.com/donna_gabriel/',
-  discoveryCall: 'https://calendly.com/donna-donnagabriel-yy4/discovery-call',
 }
-
-export const nav = [
-  { label: 'Programs', href: '#programs' },
-  { label: 'Your first time', href: '#first-time' },
-  { label: 'For families', href: '#families' },
-  { label: 'About Donna', href: '#about' },
-  { label: 'Questions', href: '#questions' },
-]
 
 export const benefits = [
   {
@@ -53,6 +46,7 @@ export type Program = {
   cost: string
   goodToKnow: string[]
   cta: string
+  topic: string
 }
 
 export const programs: Program[] = [
@@ -76,6 +70,7 @@ export const programs: Program[] = [
       'Pre-book your taxi or Uber home for 9:50pm from Logie Street.',
     ],
     cta: 'Book for After Hours',
+    topic: 'After Hours Events',
   },
   {
     id: 'social-club',
@@ -96,6 +91,7 @@ export const programs: Program[] = [
       'On dinner nights you buy your own meal.',
     ],
     cta: 'Book for The Social Club',
+    topic: 'The Social Club',
   },
   {
     id: 'dgcreative',
@@ -114,6 +110,7 @@ export const programs: Program[] = [
       'Bring lots of enthusiasm.',
     ],
     cta: 'Book for DGCreative',
+    topic: 'DGCreative Day Program',
   },
 ]
 
@@ -161,7 +158,7 @@ export const familyFacts = [
   },
   {
     title: 'NDIS plans',
-    body: 'Donna Gabriel Consulting is not a registered NDIS provider. With a service agreement in place, Donna can send invoices to a plan manager each month. Please check with your plan manager that this suits your plan.',
+    body: 'Donna Gabriel Consulting is not a registered NDIS provider. With a service agreement in place, Donna can send invoices to a plan manager each month. An invoice doesn’t guarantee funding, so ask your plan manager what your plan covers before booking.',
   },
   {
     title: 'Cancelling',
@@ -243,7 +240,7 @@ export const faqs = [
   },
   {
     q: 'Do I need an NDIS plan?',
-    a: 'No. Anyone can book and pay for themselves. Donna Gabriel Consulting is not a registered NDIS provider. With a service agreement in place, Donna can invoice a plan manager each month, so check with your plan manager first.',
+    a: 'No. Anyone can book and pay for themselves. Donna Gabriel Consulting is not a registered NDIS provider. With a service agreement in place, Donna can invoice a plan manager each month. An invoice doesn’t guarantee funding, so ask your plan manager what your plan covers before booking.',
   },
   {
     q: 'How do I pay?',
@@ -262,22 +259,11 @@ export const faqs = [
     a: 'A light supper is provided at After Hours and The Social Club. It isn’t dinner, so please eat before you come. For DGCreative, bring a healthy lunch.',
   },
   {
+    q: 'What’s the free chat for?',
+    a: 'It’s a free 30-minute phone call with Donna. You can ask about the programs, coaching or training, or talk through where to start. A chat doesn’t reserve a place at an event.',
+  },
+  {
     q: 'How do I find out the next date?',
     a: 'Donna emails dates and reminders to everyone on her list and posts them on the After Hours Events Melbourne Facebook page. Ask to be added when you get in touch.',
   },
-]
-
-export const enquiryTopics = [
-  { value: 'After Hours Events', programId: 'after-hours' },
-  { value: 'The Social Club', programId: 'social-club' },
-  { value: 'DGCreative Day Program', programId: 'dgcreative' },
-  { value: 'Coaching, workshops or speaking', programId: 'beyond' },
-  { value: 'Not sure yet', programId: 'unsure' },
-]
-
-export const enquirerTypes = [
-  'I’d like to come along',
-  'I’m a family member or carer',
-  'I’m a support worker or coordinator',
-  'I’m from an organisation',
 ]

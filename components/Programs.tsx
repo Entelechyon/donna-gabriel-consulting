@@ -1,5 +1,7 @@
 import Image from 'next/image'
 import { programs, type Program } from '@/content/site'
+import { mailSettings } from '@/lib/contact-mail'
+import { enquiryLink } from '@/lib/site'
 
 const accents: Record<Program['id'], { bar: string; chip: string }> = {
   'after-hours': { bar: 'bg-orange', chip: 'bg-orange-soft' },
@@ -17,6 +19,17 @@ function Detail({ term, children }: { term: string; children: React.ReactNode })
 }
 
 export default function Programs() {
+  // With the form switched on, booking buttons pick the program in it.
+  // Without it, they open an email draft the visitor can edit.
+  const canSend = Boolean(mailSettings(process.env))
+  const bookHref = (program: Program) =>
+    canSend
+      ? '#contact'
+      : enquiryLink(
+          `Booking for ${program.name}`,
+          `Hi Donna, I’d like to come to ${program.name}. Could you send me the next date and how to pay? Thank you.`,
+        )
+
   return (
     <section id="programs" className="section">
       <div className="wrap">
@@ -75,9 +88,14 @@ export default function Programs() {
                 </div>
 
                 <div className="mt-auto pt-7">
-                  <a href="#contact" data-program={program.id} className="btn btn-primary w-full">
+                  <a href={bookHref(program)} data-topic={program.topic} className="btn btn-primary w-full">
                     {program.cta}
                   </a>
+                  {program.id === 'after-hours' && (
+                    <a href="/after-hours/first-visit" className="text-link mt-2 w-full justify-center">
+                      Plan your first visit
+                    </a>
+                  )}
                 </div>
               </div>
             </article>

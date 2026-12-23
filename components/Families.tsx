@@ -21,6 +21,9 @@ export default function Families() {
               <a href="#contact" className="btn btn-light mt-4 flex w-fit">
                 Ask Donna
               </a>
+              <a href="https://www.ndis.gov.au/media/7824/download" className="mt-3 block underline underline-offset-4">
+                NDIS guide to social and recreation support (PDF)
+              </a>
             </dd>
           </div>
         </dl>

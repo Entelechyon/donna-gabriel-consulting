@@ -1,8 +1,9 @@
-import { contact, nav } from '@/content/site'
+import { contact } from '@/content/site'
+import { links } from '@/lib/site'
 
 export default function Footer() {
   return (
-    <footer className="bg-ink py-12 text-white">
+    <footer className="on-dark bg-ink py-12 text-white">
       <div className="wrap grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <p className="font-display text-2xl font-bold">Donna Gabriel Consulting</p>
@@ -11,10 +12,10 @@ export default function Footer() {
         </div>
         <nav aria-label="Footer">
           <ul className="space-y-2">
-            {nav.map((item) => (
+            {[...links, { name: 'Contact Donna', href: '/#contact' }, { name: 'Privacy', href: '/privacy' }].map((item) => (
               <li key={item.href}>
                 <a href={item.href} className="underline-offset-4 hover:underline">
-                  {item.label}
+                  {item.name}
                 </a>
               </li>
             ))}

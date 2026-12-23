@@ -19,6 +19,14 @@ export default function FirstTime() {
           ))}
         </ol>
 
+        <p className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 rounded-[1.5rem] bg-white p-6">
+          <span className="font-display text-xl font-semibold">Coming to After Hours for the first time?</span>
+          <span>The first-visit guide covers the entrance, sound, lighting, breaks and getting home.</span>
+          <a href="/after-hours/first-visit" className="text-link">
+            Open the first-visit guide
+          </a>
+        </p>
+
         <div className="mt-14 grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
           <div>
             <h3 className="text-[1.75rem] font-bold sm:text-[2rem]">What we all agree to</h3>

@@ -12,6 +12,11 @@ const config: Config = {
         orange: { DEFAULT: '#F7941D', soft: '#fff0dc' },
         pink: { DEFAULT: '#d6156c', soft: '#fde8f1' },
         line: '#d5e3e0',
+        // Names the After Hours and privacy pages were first written with.
+        mist: '#e6f5f2',
+        primary: { DEFAULT: '#1A9B8E', dark: '#0f7268' },
+        accent: { DEFAULT: '#F7941D', dark: '#A34E00' },
+        gray: { light: '#F5F5F5', DEFAULT: '#0c2f2c', 700: '#3d5754' },
       },
       fontFamily: {
         display: ['var(--font-display)', 'system-ui', 'sans-serif'],

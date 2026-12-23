@@ -1,6 +1,9 @@
-import type { Metadata, Viewport } from 'next'
+import type { Metadata } from 'next'
 import { Covered_By_Your_Grace, Gabarito, Lexend } from 'next/font/google'
-import { contact } from '@/content/site'
+import Footer from '@/components/Footer'
+import Header from '@/components/Header'
+import { EMAIL, SITE_URL } from '@/lib/site'
+import { pageMetadata } from '@/lib/utils'
 import './globals.css'
 
 const display = Gabarito({ subsets: ['latin'], variable: '--font-display', display: 'swap' })
@@ -14,57 +17,50 @@ const hand = Covered_By_Your_Grace({
   display: 'swap',
 })
 
-export const viewport: Viewport = {
-  width: 'device-width',
-  initialScale: 1,
-  themeColor: '#0c2f2c',
-}
-
-const title = 'Donna Gabriel Consulting | Social programs for neurodiverse adults in Melbourne'
-const description =
-  'Safe social fun for neurodiverse adults in Melbourne’s south-east. After Hours Events, The Social Club and the DGCreative Day Program, guided by Donna Gabriel since 2012.'
-
 export const metadata: Metadata = {
-  title,
-  description,
-  authors: [{ name: 'Donna Gabriel' }],
-  metadataBase: new URL('https://donnagabriel.com'),
-  alternates: { canonical: '/' },
-  openGraph: {
-    title,
-    description,
-    url: 'https://donnagabriel.com',
-    siteName: 'Donna Gabriel Consulting',
-    locale: 'en_AU',
-    type: 'website',
-    images: [{ url: '/images/hero.webp', width: 1920, height: 1920, alt: 'Donna Gabriel' }],
-  },
-  twitter: { card: 'summary_large_image', title, description, images: ['/images/hero.webp'] },
-  robots: { index: true, follow: true },
+  metadataBase: new URL(SITE_URL),
+  ...pageMetadata(
+    '/',
+    'Donna Gabriel | Social programs for neurodiverse adults in Melbourne',
+    'Safe social fun for neurodiverse adults in Melbourne. After Hours Events, The Social Club and the DGCreative Day Program, guided by Donna Gabriel since 2012.',
+  ),
+  ...(process.env.GOOGLE_SITE_VERIFICATION && {
+    verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
+  }),
 }
 
-const structuredData = {
+const profile = {
   '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
-  name: 'Donna Gabriel Consulting',
-  description,
-  url: 'https://donnagabriel.com',
-  email: contact.email,
-  telephone: '+61414250932',
-  founder: { '@type': 'Person', name: 'Donna Gabriel' },
-  areaServed: 'Melbourne, Victoria, Australia',
-  sameAs: [contact.facebookAhe, contact.linkedin, contact.instagram],
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#business`,
+      name: 'Donna Gabriel Consulting',
+      url: SITE_URL,
+      logo: `${SITE_URL}/images/logo.png`,
+      email: EMAIL,
+      areaServed: { '@type': 'City', name: 'Melbourne, Victoria, Australia' },
+    },
+    {
+      '@type': 'Person',
+      name: 'Donna Gabriel',
+      url: `${SITE_URL}/#about`,
+      image: `${SITE_URL}/images/hero.webp`,
+      worksFor: { '@id': `${SITE_URL}/#business` },
+      sameAs: ['https://www.instagram.com/donna_gabriel/', 'https://www.linkedin.com/in/donna-gabriel-34693812/'],
+    },
+  ],
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-AU" className={`${display.variable} ${body.variable} ${hand.variable}`}>
       <body>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-        />
-        {children}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profile) }} />
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-white focus:px-5 focus:py-3">Skip to content</a>
+        <Header />
+        <main id="main" tabIndex={-1}>{children}</main>
+        <Footer />
       </body>
     </html>
   )

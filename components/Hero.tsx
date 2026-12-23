@@ -4,7 +4,7 @@ import { benefits } from '@/content/site'
 
 export default function Hero() {
   return (
-    <section id="top" className="overflow-hidden bg-teal-mist">
+    <section className="overflow-hidden bg-teal-mist">
       <div className="wrap grid items-end gap-6 pt-10 sm:pt-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
         <div className="pb-4 lg:pb-20">
           <p className="eyebrow">Melbourne · Since 2012</p>

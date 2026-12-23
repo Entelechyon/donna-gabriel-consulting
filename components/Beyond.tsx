@@ -1,4 +1,6 @@
-import { beyond, contact } from '@/content/site'
+import { beyond } from '@/content/site'
+import { conversations, type Conversation } from '@/lib/booking'
+import BookingLink from './BookingLink'
 
 export default function Beyond() {
   return (
@@ -46,15 +48,18 @@ export default function Beyond() {
                 </li>
               ))}
             </ol>
-            <div className="mt-7 flex flex-col gap-4 sm:flex-row">
-              <a href={contact.discoveryCall} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-                Book a discovery call
-              </a>
-              <a href="#contact" data-program="beyond" className="btn btn-quiet">
-                Send an enquiry
-              </a>
-            </div>
           </div>
+        </div>
+
+        <h3 className="mt-14 text-[1.75rem] font-bold sm:text-[2rem]">What would you like to talk about?</h3>
+        <div className="mt-6 grid gap-6 lg:grid-cols-3">
+          {(Object.keys(conversations) as Conversation[]).map((type) => (
+            <div key={type} className="flex flex-col items-start rounded-[1.5rem] border-2 border-ink bg-white p-6">
+              <h4 className="font-display text-2xl font-bold">{conversations[type].title}</h4>
+              <p className="mb-3 mt-2">{conversations[type].description}</p>
+              <BookingLink type={type} compact className="text-link mt-auto" />
+            </div>
+          ))}
         </div>
       </div>
     </section>
