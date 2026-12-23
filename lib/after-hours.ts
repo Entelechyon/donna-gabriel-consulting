@@ -66,7 +66,7 @@ export const visit: Stop[] = [
   {
     title: 'Sound and lighting',
     question: 'Will there be music, sudden noises or flashing lights? How busy might the room get?',
-    fact: 'There is music all evening. A couple of small party lights spin slowly, usually pointed at a corner. They don’t flash, and Donna is happy to turn them off if you ask. The room is large, so it doesn’t usually feel crowded.', // Sound, light, seating and expected crowd levels
+    fact: 'There is music all evening. A couple of small party lights spin, and they’re usually pointed at a corner. They don’t flash, and Donna is happy to turn them off if you ask. The room is large, so it doesn’t usually feel crowded.', // Sound, light, seating and expected crowd levels
     photoLabel: 'Inside the room',
     photo: null,
   },
