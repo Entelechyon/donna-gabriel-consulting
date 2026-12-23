@@ -21,7 +21,7 @@ export default function VisitQuestions() {
   return (
     <>
       <ol className="divide-y divide-primary/25">
-        {visit.map(({ title, question, fact, photoLabel, photo }, index) => (
+        {visit.map(({ title, question, fact, photoLabel, photo, streetView }, index) => (
           <li key={title} className="visit-stop">
             <div>
               <h2 className="flex items-center gap-3 font-bold text-xl sm:text-2xl">
@@ -38,9 +38,14 @@ export default function VisitQuestions() {
               <Image alt={photo.alt} src={photo.src} width={photo.width} height={photo.height}
                 sizes="(max-width: 767px) 94vw, 284px" className="w-full rounded-xl" />
             ) : (
-              <div className="photo-slot">
+              <div className="photo-slot flex-wrap md:flex-nowrap">
                 <Icon name="photo" size={26} />
                 <span>{photoLabel} <span className="text-gray-700 font-normal">· Photo pending</span></span>
+                {streetView?.map(view => (
+                  <a key={view.label} className="text-link basis-full print:hidden" href={view.href} target="_blank" rel="noopener noreferrer">
+                    {view.label}
+                  </a>
+                ))}
               </div>
             )}
           </li>

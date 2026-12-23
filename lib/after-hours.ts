@@ -13,7 +13,7 @@ export const event: EventDetails = {
   flyer: null, // 2027 flyer, local path under public, e.g. /after-hours/flyer.pdf
   dates: ['Third Wednesday of every month, 7pm to 10pm'], // Date and start and end times in Melbourne, one line per event
   venue: 'Oakleigh Bowling Club, corner of Drummond and Logie Streets, Oakleigh', // Venue, street address and suburb
-  access: null, // Step-free route, accessible toilet and any barriers
+  access: 'There is a step-free route from the Logie Street gate into the room, and the toilets are accessible. The Drummond Street gate has a few steps.', // Step-free route, accessible toilet and any barriers
   cost: '$40 entry, GST included. A light supper is provided and drinks are at bar prices.', // Approved price and inclusions
   squareUrl: null, // Approved hosted Square booking link for the listed event
 }
@@ -31,20 +31,28 @@ type Stop = {
   fact: string | null
   photoLabel: string
   photo: { src: string; alt: string; width: number; height: number } | null
+  // A link to Google Street View. Google allows links and embeds, not saved screenshots.
+  streetView?: { href: string; label: string }[]
 }
+
+const streetView = (lat: number, lng: number, heading: number) =>
+  `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${lat},${lng}&heading=${heading}`
+const logieGate = { href: streetView(-37.894471, 145.0899568, 232), label: 'See the Logie Street side on Google Street View' }
+const drummondGate = { href: streetView(-37.894966, 145.0904679, 295), label: 'See the Drummond Street gate on Google Street View' }
 
 export const visit: Stop[] = [
   {
     title: 'Getting there',
     question: 'Where can I get dropped off? Which entrance should I use?',
-    fact: 'Drop-off and pick-up is at the Logie Street entry. Pre-book a taxi or Uber home for 9:50pm.', // Transport, parking, drop-off point and entrance
+    fact: 'There are two gates and you can be dropped off at either. The Logie Street gate has a ramp and no steps, and it’s where most taxis pull up. The Drummond Street gate has a few steps. Pre-book a taxi or Uber home for 9:50pm.', // Transport, parking, drop-off point and entrance
     photoLabel: 'Street entrance',
     photo: null,
+    streetView: [logieGate, drummondGate],
   },
   {
     title: 'When you arrive',
     question: 'Who do I look for? What happens in the first few minutes? Can I watch before joining in?',
-    fact: null, // Check-in, first activity and choice of participation
+    fact: 'Look for Donna when you come in. Light music will be playing while people arrive. Say hello, pay if you haven’t already, and get a drink from the bar if you’d like one. There’s a whiteboard where you can write a song request. Once most people are here, Donna stops the music to welcome everyone and might start a game. You can watch for as long as you like. Nobody has to join in.', // Check-in, first activity and choice of participation
     photoLabel: 'Welcome area',
     photo: null,
   },
@@ -58,22 +66,23 @@ export const visit: Stop[] = [
   {
     title: 'Sound and lighting',
     question: 'Will there be music, sudden noises or flashing lights? How busy might the room get?',
-    fact: null, // Sound, light, seating and expected crowd levels
+    fact: 'There is music all evening and a couple of party lights. The room is large, so it doesn’t usually feel crowded.', // Sound, light, seating and expected crowd levels
     photoLabel: 'Inside the room',
     photo: null,
   },
   {
     title: 'Taking a break',
     question: 'Is there a quieter place to sit? Can I step outside and come back in?',
-    fact: null, // Actual break options, boundaries and re-entry
+    fact: 'The bar area is quieter, and you can sit there if the main room gets too much. You can also sit outside and come back in whenever you like.', // Actual break options, boundaries and re-entry
     photoLabel: 'Break options',
     photo: null,
   },
   {
     title: 'Heading home',
     question: 'Can I leave early? Which exit should I use, and where can someone meet me?',
-    fact: null, // Finish, departure and pick-up
+    fact: 'You can leave whenever you like, by either gate. The Drummond Street gate has a few steps and the Logie Street gate has none. Whoever is picking you up can come inside to meet you, or park on Logie Street.', // Finish, departure and pick-up
     photoLabel: 'Exit and pick-up point',
     photo: null,
+    streetView: [logieGate],
   },
 ]
