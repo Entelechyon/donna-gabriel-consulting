@@ -75,22 +75,22 @@ export const programs: Program[] = [
   {
     id: 'social-club',
     name: 'The Social Club',
-    tag: 'Every week',
+    tag: 'Evening get-togethers',
     since: 'Since 2014',
     who: 'For young people with recognised learning differences',
     summary:
       'A weekly get-together to build confidence, friendships and independence in a safe, guided setting. Activities and themes change, and some weeks we go out for dinner.',
-    when: 'Most Thursdays, 7pm to 9pm',
+    when: '2027 dates to be confirmed. Ask Donna.',
     where:
       'Windana Youth Hub, 4-6 Station Street, Moorabbin. Dinner nights are at a venue we confirm that week.',
-    cost: '$50 a session, GST included',
+    cost: '$50 a session in 2026, GST included. Ask Donna about 2027.',
     goodToKnow: [
       'RSVP each week.',
       'Eat dinner first. A light supper is provided.',
       'Bring a named water bottle.',
       'On dinner nights you buy your own meal.',
     ],
-    cta: 'Book for The Social Club',
+    cta: 'Ask about The Social Club',
     topic: 'The Social Club',
   },
   {
@@ -101,15 +101,15 @@ export const programs: Program[] = [
     who: 'For adults with recognised learning differences',
     summary:
       'A full day of dance, drama, singing, art, reading and writing. We build relationships and teamwork through creative work, and grow health and independence along the way.',
-    when: 'First, second and fourth Wednesday of the month, 10am to 3pm, during school terms',
+    when: '2027 dates to be confirmed. Ask Donna.',
     where: 'Emmanuel Studios, 44 Downing Street, Oakleigh',
-    cost: '$250 a day, GST included',
+    cost: '$250 a day in 2026, GST included. Ask Donna about 2027.',
     goodToKnow: [
       'Numbers are limited, so book ahead.',
       'Bring a named water bottle and a healthy lunch.',
       'Bring lots of enthusiasm.',
     ],
-    cta: 'Book for DGCreative',
+    cta: 'Ask about DGCreative',
     topic: 'DGCreative Day Program',
   },
 ]

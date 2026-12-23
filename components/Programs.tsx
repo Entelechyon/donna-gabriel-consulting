@@ -26,8 +26,10 @@ export default function Programs() {
     canSend
       ? '#contact'
       : enquiryLink(
-          `Booking for ${program.name}`,
-          `Hi Donna, I’d like to come to ${program.name}. Could you send me the next date and how to pay? Thank you.`,
+          program.id === 'after-hours' ? `Booking for ${program.name}` : `Question about ${program.name}`,
+          program.id === 'after-hours'
+            ? `Hi Donna, I’d like to come to ${program.name}. Could you send me the next date and how to pay? Thank you.`
+            : `Hi Donna, I’m interested in ${program.name}. Could you tell me the plans and dates for 2027? Thank you.`,
         )
 
   return (
