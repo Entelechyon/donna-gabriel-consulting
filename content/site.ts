@@ -225,7 +225,7 @@ export const voices = [
       'In her supportive, judgment-free space, creativity thrives and teamwork comes naturally. Donna enriches lives every day and fun is always guaranteed.',
     ],
     name: 'Elana T.',
-    role: 'Colleague',
+    role: 'Colleague, helps at After Hours Events',
   },
 ]
 
