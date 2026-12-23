@@ -13,7 +13,7 @@ export const event: EventDetails = {
   flyer: null, // 2027 flyer, local path under public, e.g. /after-hours/flyer.pdf
   dates: ['Third Wednesday of every month, 7pm to 10pm'], // Date and start and end times in Melbourne, one line per event
   venue: 'Oakleigh Bowling Club, corner of Drummond and Logie Streets, Oakleigh', // Venue, street address and suburb
-  access: 'There is a step-free route from the Logie Street gate into the room, and the toilets are accessible. The Drummond Street gate has a few steps with a handrail.', // Step-free route, accessible toilet and any barriers
+  access: 'There is a step-free route from the Logie Street gate into the room, and the toilets are accessible. The Drummond Street gate has four steps with a handrail.', // Step-free route, accessible toilet and any barriers
   cost: '$40 entry, GST included. A light supper is provided and drinks are at bar prices.', // Approved price and inclusions
   squareUrl: null, // Approved hosted Square booking link for the listed event
 }
@@ -44,7 +44,7 @@ export const visit: Stop[] = [
   {
     title: 'Getting there',
     question: 'Where can I get dropped off? Which entrance should I use?',
-    fact: 'There are two gates and you can be dropped off at either. The Logie Street gate has a ramp and no steps, and it’s where most taxis pull up. The Drummond Street gate has a few steps with a handrail. Pre-book a taxi or Uber home for 9:50pm.', // Transport, parking, drop-off point and entrance
+    fact: 'There are two gates and you can be dropped off at either. The Logie Street gate has a ramp and no steps, and it’s where most taxis pull up. The Drummond Street gate has four steps with a handrail. Pre-book a taxi or Uber home for 9:50pm.', // Transport, parking, drop-off point and entrance
     photoLabel: 'Street entrance',
     photo: null,
     streetView: [logieGate, drummondGate],
@@ -80,7 +80,7 @@ export const visit: Stop[] = [
   {
     title: 'Heading home',
     question: 'Can I leave early? Which exit should I use, and where can someone meet me?',
-    fact: 'You can leave whenever you like, by either gate. The Drummond Street gate has a few steps with a handrail, and the Logie Street gate has none. Whoever is picking you up can come inside to meet you, or park on Logie Street.', // Finish, departure and pick-up
+    fact: 'You can leave whenever you like, by either gate. The Drummond Street gate has four steps with a handrail, and the Logie Street gate has none. Whoever is picking you up can come inside to meet you, or park on Logie Street.', // Finish, departure and pick-up
     photoLabel: 'Exit and pick-up point',
     photo: null,
     streetView: [logieGate],
