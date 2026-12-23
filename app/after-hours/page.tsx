@@ -7,8 +7,8 @@ import PageIntro from '@/components/PageIntro'
 
 export const metadata = pageMetadata(
   '/after-hours',
-  'After Hours Events Melbourne | Donna Gabriel',
-  'Social events for neurodiverse adults in Melbourne. Ask Donna about dates, ticket prices and access. Use the first-visit guide to plan your evening.',
+  'After Hours Events: social nights for neurodiverse adults, Melbourne',
+  'A monthly night out for neurodiverse adults, 18 and over: music, dancing, singing and guided social activities. Third Wednesday, 7pm to 10pm, Oakleigh Bowling Club. $40 entry.',
 )
 
 const nextEvent = enquiryLink(
@@ -25,7 +25,7 @@ export default function AfterHours() {
   return (
     <article>
       <PageIntro href="/" parent="Donna Gabriel" title="After Hours Events">
-        <p>Social events for neurodiverse adults in Melbourne. Meet people and spend time together.</p>
+        <p>A monthly night out for neurodiverse adults, 18 and over, in Oakleigh, Melbourne. There’s music, dancing, singing and guided social activities.</p>
       </PageIntro>
       <div className="inner section-padding">
         <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:gap-12 items-start">

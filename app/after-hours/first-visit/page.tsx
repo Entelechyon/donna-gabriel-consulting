@@ -7,7 +7,7 @@ import { pageMetadata } from '@/lib/utils'
 export const metadata = pageMetadata(
   '/after-hours/first-visit',
   'First visit & sensory guide | After Hours Events Melbourne',
-  'Plan a first visit to After Hours. Ask about the entrance, access, sound, lighting, breaks and getting home.',
+  'What to expect at After Hours Events, Oakleigh Bowling Club: the step-free entrance, sound and lighting, quieter spots, taking a break and getting home.',
 )
 
 export default function FirstVisit() {
