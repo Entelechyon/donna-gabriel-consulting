@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { topics, validateEnquiry, type FieldErrors } from '@/lib/enquiry'
-import { EMAIL } from '@/lib/site'
+import { contact } from '@/content/site'
+import { EMAIL, enquiryLink } from '@/lib/site'
 
 const control = 'field mt-2'
 
@@ -10,6 +11,7 @@ export default function ContactForm() {
   const [ready, setReady] = useState(false)
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle')
   const [errors, setErrors] = useState<FieldErrors>({})
+  const [draft, setDraft] = useState(`mailto:${EMAIL}`)
   const pending = useRef(false)
   const feedback = useRef<HTMLParagraphElement>(null)
 
@@ -49,6 +51,12 @@ export default function ContactForm() {
       return
     }
 
+    // If the send fails, the visitor can open the same message as an email draft.
+    const { name, phone, service, message } = checked.values
+    setDraft(enquiryLink(
+      `Website enquiry: ${service || 'General enquiry'}`,
+      [message, '', name, phone].filter((line, index) => index < 2 || line).join('\r\n'),
+    ))
     pending.current = true
     setStatus('sending')
     try {
@@ -143,8 +151,9 @@ export default function ContactForm() {
         )}
         {status === 'failed' && (
           <p ref={feedback} tabIndex={-1} className="mt-4 text-red-800">
-            We couldn’t confirm delivery. Your message is still above. Copy it and email{' '}
-            <a className="text-link [overflow-wrap:anywhere]" href={`mailto:${EMAIL}`}>{EMAIL}</a>.
+            Sorry, that didn’t send. Your message is still above.{' '}
+            <a className="font-bold underline underline-offset-4" href={draft}>Open it as an email to Donna</a>, or call or text her
+            on <a className="whitespace-nowrap font-bold underline underline-offset-4" href={contact.phoneHref}>{contact.phoneDisplay}</a>.
           </p>
         )}
       </div>
