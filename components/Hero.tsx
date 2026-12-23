@@ -1,23 +1,28 @@
 import Image from 'next/image'
 import Bubbles from './Bubbles'
-import { benefits } from '@/content/site'
+import { bookHref } from './Programs'
+import { programs } from '@/content/site'
+import { nextEventDay } from '@/lib/after-hours'
 
 export default function Hero() {
+  const afterHours = programs[0]
+  const nextDay = nextEventDay()
+
   return (
     <section className="overflow-hidden bg-teal-mist">
       <div className="wrap grid items-end gap-6 pt-10 sm:pt-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
         <div className="pb-4 lg:pb-20">
-          <p className="eyebrow">Melbourne · Since 2012</p>
-          <h1 className="mt-4 text-[2.6rem] font-extrabold sm:text-6xl lg:text-[4.4rem]">
-            Safe social fun for neurodiverse adults.
+          <p className="eyebrow">Educator, presenter and coach<span className="hidden sm:inline"> · Melbourne</span></p>
+          <h1 className="mt-4 text-[2.9rem] font-extrabold sm:text-6xl lg:text-[4.6rem]">
+            Hi, I’m Donna Gabriel.
           </h1>
           <p className="lede mt-6">
-            Meet people, have a laugh and grow healthy friendships. Donna Gabriel runs a monthly
-            night out, a weekly social club and a creative day program in Oakleigh and Moorabbin.
+            I’m a teacher, a performer and a social and relationship coach. I help people speak up,
+            connect and enjoy themselves, on the dance floor, one-to-one and in workshops.
           </p>
           <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-            <a href="#programs" className="btn btn-primary">
-              Find your program
+            <a href="#work" className="btn btn-primary">
+              Ways to work with me
             </a>
             <a href="#contact" className="btn btn-quiet">
               Talk to Donna
@@ -45,14 +50,25 @@ export default function Hero() {
       </div>
 
       <div className="bg-ink text-white">
-        <ul className="wrap grid gap-x-8 gap-y-7 py-10 sm:grid-cols-2 lg:grid-cols-4">
-          {benefits.map((benefit) => (
-            <li key={benefit.title}>
-              <h2 className="font-display text-2xl font-bold text-orange">{benefit.title}</h2>
-              <p className="mt-2 text-white/85">{benefit.body}</p>
-            </li>
-          ))}
-        </ul>
+        <div className="wrap flex flex-col gap-5 py-7 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
+          <p>
+            <span className="block font-display text-base font-semibold uppercase tracking-[0.14em] text-orange">
+              Next After Hours Event
+            </span>
+            <span className="mt-1 block font-display text-2xl font-bold">
+              {nextDay ? `${nextDay}, 7pm to 10pm` : afterHours.when}
+            </span>
+            <span className="mt-1 block text-white/85">Oakleigh Bowling Club. $40 entry, GST included.</span>
+          </p>
+          <div className="flex flex-col gap-x-6 gap-y-1 sm:flex-row sm:items-center">
+            <a href={bookHref(afterHours)} data-topic={afterHours.topic} className="btn btn-primary whitespace-nowrap">
+              {afterHours.cta}
+            </a>
+            <a href="/after-hours" className="inline-flex min-h-12 items-center justify-center font-semibold underline underline-offset-4">
+              About the night
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   )

@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { programs, type Program } from '@/content/site'
+import { benefits, programs, type Program } from '@/content/site'
 import { mailSettings } from '@/lib/contact-mail'
 import { enquiryLink } from '@/lib/site'
 
@@ -18,28 +18,37 @@ function Detail({ term, children }: { term: string; children: React.ReactNode })
   )
 }
 
-export default function Programs() {
-  // With the form switched on, booking buttons pick the program in it.
-  // Without it, they open an email draft the visitor can edit.
-  const canSend = Boolean(mailSettings(process.env))
-  const bookHref = (program: Program) =>
-    canSend
-      ? '#contact'
-      : enquiryLink(
-          program.id === 'after-hours' ? `Booking for ${program.name}` : `Question about ${program.name}`,
-          program.id === 'after-hours'
-            ? `Hi Donna, I’d like to come to ${program.name}. Could you send me the next date and how to pay? Thank you.`
-            : `Hi Donna, I’m interested in ${program.name}. Could you tell me the plans and dates for 2027? Thank you.`,
-        )
+// With the form switched on, booking buttons pick the program in it.
+// Without it, they open an email draft the visitor can edit.
+export function bookHref(program: Program) {
+  return mailSettings(process.env)
+    ? '#contact'
+    : enquiryLink(
+        program.id === 'after-hours' ? `Booking for ${program.name}` : `Question about ${program.name}`,
+        program.id === 'after-hours'
+          ? `Hi Donna, I’d like to come to ${program.name}. Could you send me the next date and how to pay? Thank you.`
+          : `Hi Donna, I’m interested in ${program.name}. Could you tell me the plans and dates for 2027? Thank you.`,
+      )
+}
 
+export default function Programs() {
   return (
     <section id="programs" className="section">
       <div className="wrap">
         <p className="eyebrow">The programs</p>
         <h2 className="h2 mt-3">Three ways to join in</h2>
         <p className="lede mt-4">
-          Each one is guided by Donna. Pick the one that suits you, or come to more than one.
+          I guide each one myself. Pick the one that suits you, or come to more than one.
         </p>
+
+        <ul className="mt-10 grid gap-x-8 gap-y-7 rounded-[1.75rem] bg-ink p-7 text-white sm:grid-cols-2 sm:p-9 lg:grid-cols-4">
+          {benefits.map((benefit) => (
+            <li key={benefit.title}>
+              <h3 className="font-display text-2xl font-bold text-orange">{benefit.title}</h3>
+              <p className="mt-2 text-white/85">{benefit.body}</p>
+            </li>
+          ))}
+        </ul>
 
         <div className="mt-10 overflow-hidden rounded-[1.75rem]">
           <Image

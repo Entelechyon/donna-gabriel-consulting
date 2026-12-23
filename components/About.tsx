@@ -3,7 +3,7 @@ import { credentials } from '@/content/site'
 
 export default function About() {
   return (
-    <section id="about" className="section">
+    <section id="about" className="section bg-teal-mist">
       <div className="wrap grid items-start gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div className="relative mx-auto w-full max-w-[24rem]">
           <div className="absolute -bottom-4 -right-4 h-full w-full rounded-[1.75rem] bg-orange" />
@@ -18,18 +18,17 @@ export default function About() {
         </div>
 
         <div>
-          <p className="eyebrow">About Donna</p>
+          <p className="eyebrow">My background</p>
           <h2 className="h2 mt-3">A teacher, a performer and a coach, all in one room</h2>
           <div className="mt-5 max-w-[38rem] space-y-4">
             <p>
-              Donna Gabriel is a lifelong educator, presenter, and social and relationship coach.
-              She trained as a drama, dance and English teacher, and has spent her working life
-              helping people speak up, connect and enjoy themselves.
+              I’m a lifelong educator, presenter, and social and relationship coach. I trained as
+              a drama, dance and English teacher, and I’ve spent my working life helping people
+              speak up, connect and enjoy themselves.
             </p>
             <p>
-              She started After Hours Events in 2012, The Social Club in 2014 and the DGCreative
-              Day Program in 2022. Her sessions use drama, dance, song, art and plenty of humour,
-              so practising social skills feels like a good time with friends.
+              I started After Hours Events in 2012, The Social Club in 2014 and the DGCreative Day
+              Program in 2022.
             </p>
           </div>
 

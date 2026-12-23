@@ -21,6 +21,22 @@ export const event: EventDetails = {
   squareUrl: null, // Approved hosted Square booking link for the listed event
 }
 
+// The 2027 flyer's dates, used to show the next one on the homepage.
+export const eventDays = [
+  '2027-01-20', '2027-02-17', '2027-03-17', '2027-04-21', '2027-05-19', '2027-06-16',
+  '2027-07-21', '2027-08-18', '2027-09-15', '2027-10-20', '2027-11-17', '2027-12-15',
+]
+
+// The next event day in Melbourne, written out, or null once the list runs out.
+export function nextEventDay(now: Date = new Date()) {
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Melbourne' }).format(now)
+  const day = eventDays.find(date => date >= today)
+  return day
+    ? new Intl.DateTimeFormat('en-AU', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+        .format(new Date(day + 'T12:00:00Z'))
+    : null
+}
+
 export function bookingUrl(details: EventDetails) {
   if (!details.dates.some(date => date.trim()) || !details.venue?.trim() || !details.cost?.trim()) return null
   const url = details.squareUrl?.trim()

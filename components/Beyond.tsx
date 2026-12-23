@@ -7,10 +7,10 @@ export default function Beyond() {
     <section id="coaching" className="section bg-teal-mist">
       <div className="wrap">
         <p className="eyebrow">Coaching, workshops and speaking</p>
-        <h2 className="h2 mt-3 max-w-[44rem]">Donna also works one-to-one and with organisations</h2>
+        <h2 className="h2 mt-3 max-w-[44rem]">I also work one-to-one and with organisations</h2>
         <p className="lede mt-4">
-          For individuals, teams, schools and community groups. What we cover, and how, is agreed
-          with you before the first session.
+          For individuals, teams, schools and community groups. We agree what we’ll cover, and how,
+          before the first session.
         </p>
 
         <div className="mt-10 grid gap-6 lg:grid-cols-3">
@@ -37,7 +37,7 @@ export default function Beyond() {
 
           <div>
             <h3 className="text-2xl font-bold">Find your flourish</h3>
-            <p className="mt-3 text-ink/80">Donna’s three-step approach sits behind all of it.</p>
+            <p className="mt-3 text-ink/80">My three-step approach sits behind all of it.</p>
             <ol className="mt-4 space-y-3">
               {beyond.flourish.map((item, index) => (
                 <li key={item.step} className="flex gap-4 rounded-2xl bg-white p-4">

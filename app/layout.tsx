@@ -21,8 +21,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   ...pageMetadata(
     '/',
-    'Donna Gabriel | Social programs for neurodiverse adults in Melbourne',
-    'Safe social fun for neurodiverse adults in Melbourne. After Hours Events, The Social Club and the DGCreative Day Program, guided by Donna Gabriel since 2012.',
+    'Donna Gabriel | Educator, presenter and social coach in Melbourne',
+    'Donna Gabriel is a Melbourne educator, presenter, and social and relationship coach. She runs After Hours Events for neurodiverse adults, and offers coaching, workshops and speaking.',
   ),
   ...(process.env.GOOGLE_SITE_VERIFICATION && {
     verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
