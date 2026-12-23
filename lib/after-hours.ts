@@ -44,7 +44,7 @@ export const visit: Stop[] = [
   {
     title: 'Getting there',
     question: 'Where can I get dropped off? Which entrance should I use?',
-    fact: 'There are two gates and you can be dropped off at either. The Logie Street gate has a ramp and no steps, and it’s where most taxis pull up. The Drummond Street gate has four steps with a handrail. Pre-book a taxi or Uber home for 9:50pm.', // Transport, parking, drop-off point and entrance
+    fact: 'There are two gates and you can be dropped off at either. The Logie Street gate has a ramp and no steps, and it’s where most taxis pull up. The Drummond Street gate has four steps with a handrail, and a light beside it. Pre-book a taxi or Uber home for 9:50pm.', // Transport, parking, drop-off point and entrance
     photoLabel: 'Street entrance',
     photo: null,
     streetView: [logieGate, drummondGate],
