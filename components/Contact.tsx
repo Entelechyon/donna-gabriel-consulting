@@ -22,8 +22,8 @@ export default function Contact() {
 
           <ul className="mt-8 space-y-4">
             <li>
-              <a href={contact.phoneHref} className="group flex items-center gap-4">
-                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-teal-mist">
+              <a href={contact.phoneHref} className="group flex items-center gap-3 sm:gap-4">
+                <span className="flex h-12 w-12 shrink-0 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-teal-mist">
                   <Icon name="chat" size={24} />
                 </span>
                 <span>
@@ -33,19 +33,19 @@ export default function Contact() {
               </a>
             </li>
             <li>
-              <a href={`mailto:${contact.email}`} className="group flex items-center gap-4">
-                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-orange-soft">
+              <a href={`mailto:${contact.email}`} className="group flex items-center gap-3 sm:gap-4">
+                <span className="flex h-12 w-12 shrink-0 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-orange-soft">
                   <Icon name="mail" size={24} />
                 </span>
                 <span className="min-w-0">
                   <span className="block font-display font-semibold">Email</span>
-                  <span className="text-xl underline-offset-4 group-hover:underline">{contact.email}</span>
+                  <span className="whitespace-nowrap text-[clamp(0.85rem,4.6vw,1.25rem)] underline-offset-4 group-hover:underline">{contact.email}</span>
                 </span>
               </a>
             </li>
             <li>
-              <a href={contact.facebookAhe} className="group flex items-center gap-4">
-                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-pink-soft">
+              <a href={contact.facebookAhe} className="group flex items-center gap-3 sm:gap-4">
+                <span className="flex h-12 w-12 shrink-0 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-pink-soft">
                   <Icon name="external" size={24} />
                 </span>
                 <span>

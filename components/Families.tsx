@@ -4,8 +4,11 @@ export default function Families() {
   return (
     <section id="families" className="section bg-ink text-white">
       <div className="wrap">
-        <p className="eyebrow !text-orange">For families, carers and support coordinators</p>
-        <h2 className="h2 mt-3 max-w-[40rem]">The practical details, in plain words</h2>
+        <p className="eyebrow !text-orange">The practical details, in plain words</p>
+        <h2 className="h2 mt-3 max-w-[44rem]">For families, carers and support coordinators</h2>
+        <p className="lede mt-4 max-w-[40rem] !text-white/85">
+          If you’re helping someone decide, this is what you’ll want to know before they come along.
+        </p>
 
         <dl className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
           {familyFacts.map((fact) => (

@@ -12,7 +12,7 @@ export default function Footer() {
         </div>
         <nav aria-label="Footer">
           <ul className="space-y-2">
-            {[...links, { name: 'Contact Donna', href: '/#contact' }, { name: 'Privacy', href: '/privacy' }].map((item) => (
+            {[...links, { name: 'Common questions', href: '/#questions' }, { name: 'Contact Donna', href: '/#contact' }, { name: 'Privacy', href: '/privacy' }].map((item) => (
               <li key={item.href}>
                 <a href={item.href} className="underline-offset-4 hover:underline">
                   {item.name}
