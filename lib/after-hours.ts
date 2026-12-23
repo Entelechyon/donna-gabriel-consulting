@@ -10,8 +10,11 @@ type EventDetails = {
 }
 
 export const event: EventDetails = {
-  flyer: null, // 2027 flyer, local path under public, e.g. /after-hours/flyer.pdf
-  dates: ['Third Wednesday of every month, 7pm to 10pm'], // Date and start and end times in Melbourne, one line per event
+  flyer: '/after-hours/flyer-2027.jpg', // 2027 flyer, local path under public, e.g. /after-hours/flyer.pdf
+  dates: [
+    'Third Wednesday of every month, 7pm to 10pm',
+    '2027: 20 January, 17 February, 17 March, 21 April, 19 May, 16 June, 21 July, 18 August, 15 September, 20 October, 17 November, 15 December',
+  ], // Date and start and end times in Melbourne, one line per event
   venue: 'Oakleigh Bowling Club, corner of Drummond and Logie Streets, Oakleigh', // Venue, street address and suburb
   access: 'There is a step-free route from the Logie Street gate into the room, and the toilets are accessible. The Drummond Street gate has four steps with a handrail.', // Step-free route, accessible toilet and any barriers
   cost: '$40 entry, GST included. A light supper is provided and drinks are at bar prices.', // Approved price and inclusions

@@ -51,7 +51,7 @@ export default function AfterHours() {
               <div><dt>2027 flyer</dt><dd>{event.flyer
                 ? <a className="text-link" href={event.flyer}>View the 2027 flyer <Icon name="arrow" /></a>
                 : 'Awaiting the new flyer'}</dd></div>
-              <div><dt>Booking</dt><dd>{square ? 'Use the Square link above.' : 'Square booking link pending. An email enquiry doesn’t reserve a place.'}</dd></div>
+              <div><dt>Booking</dt><dd>{square ? 'Use the Square link above.' : 'Bookings are essential. Email, call or text Donna by the Monday before. Your place is booked once she replies.'}</dd></div>
             </dl>
             <a className="text-link mt-3" href={AFTER_HOURS}>After Hours Events on Facebook <Icon name="external" size={18} /></a>
           </section>
