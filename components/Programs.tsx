@@ -21,13 +21,13 @@ function Detail({ term, children }: { term: string; children: React.ReactNode })
 // With the form switched on, booking buttons pick the program in it.
 // Without it, they open an email draft the visitor can edit.
 export function bookHref(program: Program) {
+  // After Hours has its own "save my spot" form on its page.
+  if (program.id === 'after-hours') return '/after-hours#book'
   return mailSettings(process.env)
     ? '#contact'
     : enquiryLink(
-        program.id === 'after-hours' ? `Booking for ${program.name}` : `Question about ${program.name}`,
-        program.id === 'after-hours'
-          ? `Hi Donna, I’d like to come to ${program.name}. Could you send me the next date and how to pay? Thank you.`
-          : `Hi Donna, I’m interested in ${program.name}. Could you tell me the plans and dates for 2027? Thank you.`,
+        `Question about ${program.name}`,
+        `Hi Donna, I’m interested in ${program.name}. Could you tell me the plans and dates for 2027? Thank you.`,
       )
 }
 

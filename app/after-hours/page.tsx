@@ -1,15 +1,20 @@
 import { AFTER_HOURS, EMAIL, enquiryLink } from '@/lib/site'
-import { bookingUrl, event } from '@/lib/after-hours'
+import { bookingUrl, event, upcomingEventDays } from '@/lib/after-hours'
+import { mailSettings } from '@/lib/contact-mail'
 import { pageMetadata } from '@/lib/utils'
 import Funding from '@/components/Funding'
 import Icon from '@/components/Icon'
 import PageIntro from '@/components/PageIntro'
+import SpotForm from '@/components/SpotForm'
 
 export const metadata = pageMetadata(
   '/after-hours',
   'After Hours Events: social nights for neurodiverse adults, Melbourne',
   'A monthly night out for neurodiverse adults, 18 and over: music, dancing, singing and guided social activities. Third Wednesday, 7pm to 10pm, Oakleigh Bowling Club. $40 entry.',
 )
+
+// Rebuilt hourly so past nights drop off the booking list by themselves.
+export const revalidate = 3600
 
 const nextEvent = enquiryLink(
   'Next After Hours event',
@@ -22,6 +27,8 @@ const onBehalf = enquiryLink(
 
 export default function AfterHours() {
   const square = bookingUrl(event)
+  const nights = upcomingEventDays()
+  const canSend = Boolean(mailSettings(process.env))
   return (
     <article>
       <PageIntro href="/" parent="Donna Gabriel" title="After Hours Events">
@@ -32,12 +39,15 @@ export default function AfterHours() {
           <section aria-labelledby="upcoming">
             <p className="eyebrow">Melbourne · 2027</p>
             <h2 id="upcoming" className="section-title mt-3">Upcoming events</h2>
-            {!square && <p className="mt-4">Want to come along? Bookings are essential. Email Donna to book and to check the next date before making plans.</p>}
+            {!square && <p className="mt-4">Want to come along? Bookings are essential. Save your spot below, or email, call or text Donna.</p>}
             <div className="mt-5">
               {square ? (
                 <a className="primary-button w-full sm:w-auto" href={square}>Book on Square <Icon name="external" /></a>
               ) : (
-                <a className="primary-button w-full sm:w-auto" href={nextEvent}><Icon name="mail" />Email Donna to book</a>
+                <div className="flex flex-col gap-x-6 gap-y-1 sm:flex-row sm:items-center">
+                  <a className="primary-button w-full sm:w-auto" href="#book">Save my spot</a>
+                  <a className="text-link justify-center" href={nextEvent}><Icon name="mail" size={18} />Email Donna instead</a>
+                </div>
               )}
             </div>
             <dl className="facts mt-6">
@@ -51,7 +61,7 @@ export default function AfterHours() {
               <div><dt>2027 flyer</dt><dd>{event.flyer
                 ? <a className="text-link" href={event.flyer}>View the 2027 flyer <Icon name="arrow" /></a>
                 : 'Awaiting the new flyer'}</dd></div>
-              <div><dt>Booking</dt><dd>{square ? 'Use the Square link above.' : 'Bookings are essential. Email, call or text Donna by the Monday before. Your place is booked once she replies.'}</dd></div>
+              <div><dt>Booking</dt><dd>{square ? 'Use the Square link above.' : 'Bookings are essential. Save your spot below, or email, call or text Donna, by the Monday before. Your place is booked once she replies.'}</dd></div>
             </dl>
             <a className="text-link mt-3" href={AFTER_HOURS}>After Hours Events on Facebook <Icon name="external" size={18} /></a>
           </section>
@@ -61,6 +71,27 @@ export default function AfterHours() {
             <a className="light-button" href="/after-hours/first-visit">Plan your first visit <Icon name="arrow" /></a>
           </aside>
         </div>
+
+        {!square && nights.length > 0 && (
+          <section id="book" aria-labelledby="book-title" className="mt-9 scroll-mt-24 border-t border-line pt-9 lg:mt-12 lg:pt-12">
+            <div className="grid items-start gap-8 lg:grid-cols-[1fr_1.2fr] lg:gap-12">
+              <div>
+                <p className="eyebrow">Booking</p>
+                <h2 id="book-title" className="section-title mt-3">Save your spot</h2>
+                <p className="mt-4">Tell Donna which night and who’s coming. It takes about a minute. Support workers, family and carers can book for someone else.</p>
+                <ul className="mt-5 space-y-2">
+                  {['Your place is booked once Donna\u00a0replies.', 'You don’t pay here. Pay by bank transfer before the night, or by card or cash at the door.', 'Please book by the Monday before.'].map(line => (
+                    <li key={line} className="flex gap-2.5">
+                      <span className="mt-[0.6em] h-2 w-2 shrink-0 rounded-full bg-orange" />
+                      <span>{line}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <SpotForm nights={nights} canSend={canSend} />
+            </div>
+          </section>
+        )}
 
         <section className="reading-copy mt-9 border-t border-line pt-9 lg:mt-12 lg:pt-12">
           <h2>How to ask about an event</h2>

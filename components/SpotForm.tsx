@@ -1,0 +1,219 @@
+'use client'
+
+import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { contact } from '@/content/site'
+import { enquiryLink } from '@/lib/site'
+import { payments, spotMessage, validateSpot, type SpotErrors } from '@/lib/spot'
+
+const control = 'field mt-2'
+const label = 'font-display font-semibold'
+const link = 'font-bold underline underline-offset-4'
+
+// A booking request for one After Hours night. With email sending switched on
+// it goes straight to Donna. Without it, the same details open as an email
+// draft, so the form is useful either way. Nothing is stored on the website.
+export default function SpotForm({ nights, canSend }: { nights: string[]; canSend: boolean }) {
+  const [ready, setReady] = useState(false)
+  const [forSomeoneElse, setForSomeoneElse] = useState(false)
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'drafted' | 'failed'>('idle')
+  const [errors, setErrors] = useState<SpotErrors>({})
+  const [draft, setDraft] = useState('')
+  const [attempt, setAttempt] = useState(0)
+  const pending = useRef(false)
+  const feedback = useRef<HTMLParagraphElement>(null)
+
+  // Only offer the form once its handler is attached, so personal details can
+  // never become a GET query. The email link beside it works without scripts.
+  useEffect(() => setReady(true), [])
+  useEffect(() => {
+    const first = Object.keys(errors)[0]
+    if (first) document.getElementById('spot-' + first)?.focus()
+    else if (status !== 'idle' && status !== 'sending') feedback.current?.focus()
+    // Only after a press of the button, never while someone is typing.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [attempt, status])
+
+  if (!ready) return null
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (pending.current) return
+    const form = event.currentTarget
+    const data = new FormData(form)
+    const checked = validateSpot({
+      ...Object.fromEntries(data),
+      forSomeoneElse: data.has('forSomeoneElse'),
+      supportWorker: data.get('supportWorker') === 'yes',
+    }, nights)
+    setErrors(checked.errors)
+    setAttempt(count => count + 1)
+    if (Object.keys(checked.errors).length) {
+      setStatus('idle')
+      return
+    }
+
+    const spot = checked.values
+    const message = spotMessage(spot)
+    const sender = spot.forSomeoneElse ? spot.booker : spot.guest
+    const mailto = enquiryLink(`Booking for After Hours Events, ${spot.night}`, message)
+    setDraft(mailto)
+    if (!canSend) {
+      setStatus('drafted')
+      window.location.href = mailto
+      return
+    }
+
+    pending.current = true
+    setStatus('sending')
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: sender,
+          email: spot.email,
+          phone: spot.phone,
+          service: 'After Hours Events',
+          onBehalf: spot.forSomeoneElse,
+          message,
+        }),
+      })
+      const result = await response.json()
+      if (response.ok && result.sent === true) {
+        form.reset()
+        setForSomeoneElse(false)
+        setStatus('sent')
+      } else {
+        setStatus('failed')
+      }
+    } catch {
+      setStatus('failed')
+    } finally {
+      pending.current = false
+    }
+  }
+
+  function attributes(name: keyof SpotErrors) {
+    return {
+      id: 'spot-' + name,
+      name,
+      className: control,
+      'aria-invalid': Boolean(errors[name]),
+      'aria-describedby': errors[name] ? `spot-${name}-error` : undefined,
+    }
+  }
+
+  function error(name: keyof SpotErrors) {
+    return errors[name] && <p id={`spot-${name}-error`} className="mt-2 font-bold text-pink">{errors[name]}</p>
+  }
+
+  return (
+    <form method="post" onSubmit={handleSubmit} noValidate
+      onChange={event => {
+        if (status === 'sent' || status === 'drafted') setStatus('idle')
+        // A message goes away as soon as its field is changed.
+        const field = (event.target as HTMLInputElement).name as keyof SpotErrors
+        if (errors[field]) setErrors(({ [field]: _fixed, ...rest }) => rest)
+      }}
+      className="min-w-0 rounded-[1.75rem] border-2 border-ink bg-white p-6 sm:p-8">
+      <fieldset disabled={status === 'sending'} className="min-w-0 space-y-5">
+        <div>
+          <label htmlFor="spot-night" className={label}>Which night?</label>
+          <select {...attributes('night')} defaultValue={nights[0]} required>
+            {nights.map(night => <option key={night}>{night}</option>)}
+          </select>
+          {error('night')}
+        </div>
+        <div>
+          <label htmlFor="spot-guest" className={label}>Who’s coming?</label>
+          <input {...attributes('guest')} autoComplete={forSomeoneElse ? 'off' : 'name'} required />
+          {error('guest')}
+        </div>
+        <label className="flex min-h-12 cursor-pointer items-start gap-3">
+          <input type="checkbox" name="forSomeoneElse" className="mt-1 h-5 w-5 shrink-0"
+            checked={forSomeoneElse} onChange={event => setForSomeoneElse(event.target.checked)} />
+          I’m booking for someone else, with their permission.
+        </label>
+        {forSomeoneElse && (
+          <div>
+            <label htmlFor="spot-booker" className={label}>Your name</label>
+            <input {...attributes('booker')} autoComplete="name" required />
+            {error('booker')}
+          </div>
+        )}
+        <div>
+          <label htmlFor="spot-email" className={label}>Email for Donna’s reply</label>
+          <input {...attributes('email')} type="email" autoComplete="email" required />
+          {error('email')}
+        </div>
+        <div>
+          <label htmlFor="spot-phone" className={label}>Phone (optional)</label>
+          <input {...attributes('phone')} type="tel" autoComplete="tel" />
+          {error('phone')}
+        </div>
+        <fieldset>
+          <legend className={label}>Is a support worker coming too?</legend>
+          <div className="mt-2 flex gap-8">
+            {['No', 'Yes'].map(answer => (
+              <label key={answer} className="flex min-h-12 cursor-pointer items-center gap-3">
+                <input type="radio" name="supportWorker" value={answer.toLowerCase()}
+                  defaultChecked={answer === 'No'} className="h-5 w-5" />
+                {answer}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset id="spot-payment" tabIndex={-1} aria-describedby={errors.payment ? 'spot-payment-error' : undefined}>
+          <legend className={label}>How would you like to pay the $40?</legend>
+          <div className="mt-2">
+            {payments.map(payment => (
+              <label key={payment} className="flex min-h-12 cursor-pointer items-center gap-3">
+                <input type="radio" name="payment" value={payment} className="h-5 w-5 shrink-0" required />
+                {payment}
+              </label>
+            ))}
+          </div>
+          {error('payment')}
+        </fieldset>
+        <div>
+          <label htmlFor="spot-note" className={label}>Anything Donna should know? (optional)</label>
+          <p className="mt-1 text-ink/75">Please leave out medical, NDIS plan and card details.</p>
+          <textarea {...attributes('note')} rows={3} />
+          {error('note')}
+        </div>
+        <button type="submit" className="primary-button w-full" disabled={status === 'sending'}>
+          {status === 'sending' ? 'Sending…' : canSend ? 'Send to Donna' : 'Open my booking email'}
+        </button>
+        <p className="text-ink/75">
+          {canSend
+            ? 'This sends your booking request to Donna by email. '
+            : 'This opens an email with your details filled in. Press send in your email app. '}
+          <a href="/privacy" target="_blank" rel="noopener noreferrer" className={link}>
+            Privacy (opens in a new tab)
+          </a>
+        </p>
+      </fieldset>
+      <div role="status">
+        {status === 'sent' && (
+          <p ref={feedback} tabIndex={-1} className="mt-4 font-bold text-green-900">
+            Thanks. Donna has your booking request. Your place is booked once she replies.
+          </p>
+        )}
+        {status === 'drafted' && (
+          <p ref={feedback} tabIndex={-1} className="mt-4 font-bold text-green-900">
+            Your email app should have opened. Press send there to reach Donna. Nothing opened?{' '}
+            <a className={link} href={draft}>Try the email again</a>, or call or text Donna
+            on <a className={`whitespace-nowrap ${link}`} href={contact.phoneHref}>{contact.phoneDisplay}</a>.
+          </p>
+        )}
+        {status === 'failed' && (
+          <p ref={feedback} tabIndex={-1} className="mt-4 text-red-800">
+            Sorry, that didn’t send. Your details are still above.{' '}
+            <a className={link} href={draft}>Open them as an email to Donna</a>, or call or text her
+            on <a className={`whitespace-nowrap ${link}`} href={contact.phoneHref}>{contact.phoneDisplay}</a>.
+          </p>
+        )}
+      </div>
+    </form>
+  )
+}

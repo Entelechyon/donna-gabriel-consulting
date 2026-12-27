@@ -27,14 +27,17 @@ export const eventDays = [
   '2027-07-21', '2027-08-18', '2027-09-15', '2027-10-20', '2027-11-17', '2027-12-15',
 ]
 
-// The next event day in Melbourne, written out, or null once the list runs out.
-export function nextEventDay(now: Date = new Date()) {
+const written = new Intl.DateTimeFormat('en-AU', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+
+// The event days still to come in Melbourne, written out, soonest first.
+export function upcomingEventDays(now: Date = new Date()) {
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Melbourne' }).format(now)
-  const day = eventDays.find(date => date >= today)
-  return day
-    ? new Intl.DateTimeFormat('en-AU', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
-        .format(new Date(day + 'T12:00:00Z'))
-    : null
+  return eventDays.filter(date => date >= today).map(date => written.format(new Date(date + 'T12:00:00Z')))
+}
+
+// The next event day, or null once the list runs out.
+export function nextEventDay(now: Date = new Date()) {
+  return upcomingEventDays(now)[0] ?? null
 }
 
 export function bookingUrl(details: EventDetails) {
