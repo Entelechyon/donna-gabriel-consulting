@@ -112,7 +112,7 @@ export default function SpotForm({ nights, canSend }: { nights: string[]; canSen
       onChange={event => {
         if (status === 'sent' || status === 'drafted') setStatus('idle')
         // A message goes away as soon as its field is changed.
-        const field = (event.target as HTMLInputElement).name as keyof SpotErrors
+        const field = (event.target as EventTarget as HTMLInputElement).name as keyof SpotErrors
         if (errors[field]) setErrors(({ [field]: _fixed, ...rest }) => rest)
       }}
       className="min-w-0 rounded-[1.75rem] border-2 border-ink bg-white p-6 sm:p-8">
