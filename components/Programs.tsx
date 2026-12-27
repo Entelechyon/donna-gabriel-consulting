@@ -2,6 +2,7 @@ import Image from 'next/image'
 import { benefits, programs, type Program } from '@/content/site'
 import { mailSettings } from '@/lib/contact-mail'
 import { enquiryLink } from '@/lib/site'
+import { tidy } from '@/lib/tidy'
 
 const accents: Record<Program['id'], { bar: string; chip: string }> = {
   'after-hours': { bar: 'bg-orange', chip: 'bg-orange-soft' },
@@ -13,7 +14,8 @@ function Detail({ term, children }: { term: string; children: React.ReactNode })
   return (
     <div className="grid grid-cols-[4.5rem_1fr] gap-3 border-t border-line py-3">
       <dt className="font-display font-semibold">{term}</dt>
-      <dd>{children}</dd>
+      {/* A narrow column: even lines read better than one long and one short. */}
+      <dd className="[text-wrap:balance]">{children}</dd>
     </div>
   )
 }
@@ -36,16 +38,16 @@ export default function Programs() {
     <section id="programs" className="section">
       <div className="wrap">
         <p className="eyebrow">The programs</p>
-        <h2 className="h2 mt-3">Three ways to join in</h2>
+        <h2 className="h2 mt-3">Three ways to join&nbsp;in</h2>
         <p className="lede mt-4">
-          I guide each one myself. Pick the one that suits you, or come to more than one.
+          I guide each one myself. Pick&nbsp;the&nbsp;one that suits you, or come to more than&nbsp;one.
         </p>
 
         <ul className="mt-10 grid gap-x-8 gap-y-7 rounded-[1.75rem] bg-ink p-7 text-white sm:grid-cols-2 sm:p-9 lg:grid-cols-4">
           {benefits.map((benefit) => (
             <li key={benefit.title}>
               <h3 className="font-display text-2xl font-bold text-orange">{benefit.title}</h3>
-              <p className="mt-2 text-white/85">{benefit.body}</p>
+              <p className="mt-2 text-white/85">{tidy(benefit.body)}</p>
             </li>
           ))}
         </ul>
@@ -77,13 +79,13 @@ export default function Programs() {
                   <span className="rounded-full border border-line px-3 py-1">{program.since}</span>
                 </p>
                 <h3 className="mt-4 text-[1.75rem] font-bold">{program.name}</h3>
-                <p className="mt-1 font-bold text-teal-deep">{program.who}</p>
-                <p className="mt-3">{program.summary}</p>
+                <p className="mt-1 font-bold text-teal-deep">{tidy(program.who)}</p>
+                <p className="mt-3">{tidy(program.summary)}</p>
 
                 <dl className="mt-5">
-                  <Detail term="When">{program.when}</Detail>
-                  <Detail term="Where">{program.where}</Detail>
-                  <Detail term="Cost">{program.cost}</Detail>
+                  <Detail term="When">{tidy(program.when)}</Detail>
+                  <Detail term="Where">{tidy(program.where)}</Detail>
+                  <Detail term="Cost">{tidy(program.cost)}</Detail>
                 </dl>
 
                 <div className="border-t border-line pt-4">
@@ -92,7 +94,7 @@ export default function Programs() {
                     {program.goodToKnow.map((item) => (
                       <li key={item} className="flex gap-2.5">
                         <span className={`mt-[0.6em] h-2 w-2 shrink-0 rounded-full ${accents[program.id].bar}`} />
-                        <span>{item}</span>
+                        <span>{tidy(item)}</span>
                       </li>
                     ))}
                   </ul>

@@ -22,7 +22,8 @@ export default function SpotForm({ nights, canSend }: { nights: string[]; canSen
   const pending = useRef(false)
   const feedback = useRef<HTMLParagraphElement>(null)
 
-  // Only offer the form once its handler is attached, so personal details can
+  // The fields are in the page from the start, so they show straight away. The
+  // button waits for its handler, and the form posts, so personal details can
   // never become a GET query. The email link beside it works without scripts.
   useEffect(() => setReady(true), [])
   useEffect(() => {
@@ -32,8 +33,6 @@ export default function SpotForm({ nights, canSend }: { nights: string[]; canSen
     // Only after a press of the button, never while someone is typing.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [attempt, status])
-
-  if (!ready) return null
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -132,7 +131,7 @@ export default function SpotForm({ nights, canSend }: { nights: string[]; canSen
         <label className="flex min-h-12 cursor-pointer items-start gap-3">
           <input type="checkbox" name="forSomeoneElse" className="mt-1 h-5 w-5 shrink-0"
             checked={forSomeoneElse} onChange={event => setForSomeoneElse(event.target.checked)} />
-          I’m booking for someone else, with their permission.
+          I’m booking for someone else, with their&nbsp;permission.
         </label>
         {forSomeoneElse && (
           <div>
@@ -142,7 +141,7 @@ export default function SpotForm({ nights, canSend }: { nights: string[]; canSen
           </div>
         )}
         <div>
-          <label htmlFor="spot-email" className={label}>Email for Donna’s reply</label>
+          <label htmlFor="spot-email" className={label}>Email for Donna’s&nbsp;reply</label>
           <input {...attributes('email')} type="email" autoComplete="email" required />
           {error('email')}
         </div>
@@ -152,7 +151,7 @@ export default function SpotForm({ nights, canSend }: { nights: string[]; canSen
           {error('phone')}
         </div>
         <fieldset>
-          <legend className={label}>Is a support worker coming too?</legend>
+          <legend className={label}>Is a support worker coming&nbsp;too?</legend>
           <div className="mt-2 flex gap-8">
             {['No', 'Yes'].map(answer => (
               <label key={answer} className="flex min-h-12 cursor-pointer items-center gap-3">
@@ -164,7 +163,7 @@ export default function SpotForm({ nights, canSend }: { nights: string[]; canSen
           </div>
         </fieldset>
         <fieldset id="spot-payment" tabIndex={-1} aria-describedby={errors.payment ? 'spot-payment-error' : undefined}>
-          <legend className={label}>How would you like to pay the $40?</legend>
+          <legend className={label}>How would you like to pay the&nbsp;$40?</legend>
           <div className="mt-2">
             {payments.map(payment => (
               <label key={payment} className="flex min-h-12 cursor-pointer items-center gap-3">
@@ -176,12 +175,12 @@ export default function SpotForm({ nights, canSend }: { nights: string[]; canSen
           {error('payment')}
         </fieldset>
         <div>
-          <label htmlFor="spot-note" className={label}>Anything Donna should know? (optional)</label>
-          <p className="mt-1 text-ink/75">Please leave out medical, NDIS plan and card details.</p>
+          <label htmlFor="spot-note" className={label}>Anything Donna should know?&nbsp;(optional)</label>
+          <p className="mt-1 text-ink/75">Please leave out medical, NDIS plan and card&nbsp;details.</p>
           <textarea {...attributes('note')} rows={3} />
           {error('note')}
         </div>
-        <button type="submit" className="primary-button w-full" disabled={status === 'sending'}>
+        <button type="submit" className="primary-button w-full" disabled={!ready || status === 'sending'}>
           {status === 'sending' ? 'Sending…' : canSend ? 'Send to Donna' : 'Open my booking email'}
         </button>
         <p className="text-ink/75">
@@ -193,10 +192,13 @@ export default function SpotForm({ nights, canSend }: { nights: string[]; canSen
           </a>
         </p>
       </fieldset>
+      <noscript>
+        <p className="mt-4 font-bold">This form needs scripts switched on. You can email, call or text Donna instead.</p>
+      </noscript>
       <div role="status">
         {status === 'sent' && (
           <p ref={feedback} tabIndex={-1} className="mt-4 font-bold text-green-900">
-            Thanks. Donna has your booking request. Your place is booked once she replies.
+            Thanks. Donna&nbsp;has&nbsp;your booking request. Your&nbsp;place&nbsp;is booked once she&nbsp;replies.
           </p>
         )}
         {status === 'drafted' && (

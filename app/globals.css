@@ -28,8 +28,17 @@
 
   p,
   li,
-  dd {
+  dd,
+  dt,
+  label,
+  legend,
+  figcaption,
+  summary {
     text-wrap: pretty;
+  }
+
+  h4 {
+    text-wrap: balance;
   }
 
   :focus-visible {

@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { visit } from '@/lib/after-hours'
 import { EMAIL, enquiryLink } from '@/lib/site'
 import Icon from '../Icon'
+import { tidy } from '@/lib/tidy'
 
 export default function VisitQuestions() {
   const [ready, setReady] = useState(false)
@@ -27,11 +28,11 @@ export default function VisitQuestions() {
               <h2 className="flex items-center gap-3 font-bold text-xl sm:text-2xl">
                 <span aria-hidden="true" className="step-number">{index + 1}</span>{title}
               </h2>
-              <p className="text-gray-700 mt-4">{fact || 'Details to be confirmed with the venue.'}</p>
+              <p className="text-gray-700 mt-4">{tidy(fact || 'Details to be confirmed with the venue.')}</p>
               <label className="visit-choice">
                 <input disabled={!ready} type="checkbox" checked={chosen.includes(question)}
                   onChange={e => setChosen(e.target.checked ? [...chosen, question] : chosen.filter(q => q !== question))} />
-                <span>{question}</span>
+                <span>{tidy(question)}</span>
               </label>
             </div>
             {photo ? (
@@ -50,12 +51,12 @@ export default function VisitQuestions() {
         ))}
       </ol>
       <section className="bg-mist rounded-2xl p-5 sm:p-8 mt-4" id="ask">
-        <h2 className="font-semibold text-2xl">Ask Donna before you go</h2>
+        <h2 className="font-semibold text-2xl">Ask Donna before you&nbsp;go</h2>
         <p className="mt-3 print:hidden" role="status">
           {chosen.length === 0 ? 'No questions selected. You can still send a general enquiry.'
             : `${chosen.length} ${chosen.length === 1 ? 'question' : 'questions'} selected.`}
         </p>
-        <p className="mt-3 print:hidden">Open the draft in your email app. Edit it if you like, then choose whether to send it.</p>
+        <p className="mt-3 print:hidden">Open the draft in your email app. Edit&nbsp;it&nbsp;if you like, then choose whether to send&nbsp;it.</p>
         <div className="flex flex-wrap gap-x-6 gap-y-2 mt-5 print:hidden">
           <a className="primary-button" href={enquiryLink('My first After Hours event', message)}>
             <Icon name="mail" />Open email draft
