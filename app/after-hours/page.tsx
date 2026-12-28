@@ -79,7 +79,7 @@ export default function AfterHours() {
               <div>
                 <p className="eyebrow">Booking</p>
                 <h2 id="book-title" className="section-title mt-3">Save your spot</h2>
-                <p className="mt-4">Tell Donna which night and who’s coming. It&nbsp;takes&nbsp;about a minute. Support&nbsp;workers, family and carers can book for someone&nbsp;else.</p>
+                <p className="mt-4">Tell Donna which night and who’s coming. It&nbsp;takes&nbsp;about a minute. Support&nbsp;workers, family and carers can book for someone else, and one booking can name everyone from the same&nbsp;house.</p>
                 <ul className="mt-5 space-y-2">
                   {['Your place is booked once Donna replies.', 'You don’t pay here. Pay by bank transfer before the night, or by card or cash at the door.', 'Please book by the Monday before.'].map(line => (
                     <li key={line} className="flex gap-2.5">

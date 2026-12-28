@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { contact } from '@/content/site'
 import { enquiryLink } from '@/lib/site'
-import { payments, spotMessage, validateSpot, type SpotErrors } from '@/lib/spot'
+import { MOST, payments, spotMessage, validateSpot, type SpotErrors } from '@/lib/spot'
 
 const control = 'field mt-2'
 const label = 'font-display font-semibold'
@@ -15,6 +15,7 @@ const link = 'font-bold underline underline-offset-4'
 export default function SpotForm({ nights, canSend }: { nights: string[]; canSend: boolean }) {
   const [ready, setReady] = useState(false)
   const [forSomeoneElse, setForSomeoneElse] = useState(false)
+  const [people, setPeople] = useState(1)
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'drafted' | 'failed'>('idle')
   const [errors, setErrors] = useState<SpotErrors>({})
   const [draft, setDraft] = useState('')
@@ -41,6 +42,7 @@ export default function SpotForm({ nights, canSend }: { nights: string[]; canSen
     const data = new FormData(form)
     const checked = validateSpot({
       ...Object.fromEntries(data),
+      guests: Array.from({ length: people }, (_, row) => ({ first: data.get(`first-${row}`), last: data.get(`last-${row}`) })),
       forSomeoneElse: data.has('forSomeoneElse'),
       supportWorker: data.get('supportWorker') === 'yes',
     }, nights)
@@ -53,7 +55,7 @@ export default function SpotForm({ nights, canSend }: { nights: string[]; canSen
 
     const spot = checked.values
     const message = spotMessage(spot)
-    const sender = spot.forSomeoneElse ? spot.booker : spot.guest
+    const sender = spot.forSomeoneElse ? spot.booker : spot.guests[0]
     const mailto = enquiryLink(`Booking for After Hours Events, ${spot.night}`, message)
     setDraft(mailto)
     if (!canSend) {
@@ -81,6 +83,7 @@ export default function SpotForm({ nights, canSend }: { nights: string[]; canSen
       if (response.ok && result.sent === true) {
         form.reset()
         setForSomeoneElse(false)
+        setPeople(1)
         setStatus('sent')
       } else {
         setStatus('failed')
@@ -111,7 +114,8 @@ export default function SpotForm({ nights, canSend }: { nights: string[]; canSen
       onChange={event => {
         if (status === 'sent' || status === 'drafted') setStatus('idle')
         // A message goes away as soon as its field is changed.
-        const field = (event.target as EventTarget as HTMLInputElement).name as keyof SpotErrors
+        const name = (event.target as EventTarget as HTMLInputElement).name
+        const field = (/^(first|last)-/.test(name) ? 'guests' : name) as keyof SpotErrors
         if (errors[field]) setErrors(({ [field]: _fixed, ...rest }) => rest)
       }}
       className="min-w-0 rounded-[1.75rem] border-2 border-ink bg-white p-6 sm:p-8">
@@ -123,11 +127,41 @@ export default function SpotForm({ nights, canSend }: { nights: string[]; canSen
           </select>
           {error('night')}
         </div>
-        <div>
-          <label htmlFor="spot-guest" className={label}>Who’s coming?</label>
-          <input {...attributes('guest')} autoComplete={forSomeoneElse ? 'off' : 'name'} required />
-          {error('guest')}
-        </div>
+        <fieldset aria-describedby={errors.guests ? 'spot-guests-error' : undefined}>
+          <legend className={label}>Who’s coming?</legend>
+          <p className="mt-1 text-ink/75">First and last name for each person, so Donna can add them to the&nbsp;list.</p>
+          {Array.from({ length: people }, (_, row) => (
+            <div key={row} className="mt-3 grid grid-cols-2 gap-3">
+              <div>
+                <label htmlFor={row ? `spot-first-${row}` : 'spot-guests'} className="text-base">
+                  First name{people > 1 && <span className="sr-only">, person {row + 1}</span>}
+                </label>
+                <input id={row ? `spot-first-${row}` : 'spot-guests'} name={`first-${row}`} className="field mt-1"
+                  autoComplete={row || forSomeoneElse ? 'off' : 'given-name'} aria-invalid={Boolean(errors.guests)} />
+              </div>
+              <div>
+                <label htmlFor={`spot-last-${row}`} className="text-base">
+                  Last name{people > 1 && <span className="sr-only">, person {row + 1}</span>}
+                </label>
+                <input id={`spot-last-${row}`} name={`last-${row}`} className="field mt-1"
+                  autoComplete={row || forSomeoneElse ? 'off' : 'family-name'} aria-invalid={Boolean(errors.guests)} />
+              </div>
+            </div>
+          ))}
+          {error('guests')}
+          <div className="mt-2 flex flex-wrap gap-x-6">
+            {people < MOST && (
+              <button type="button" className="text-link" onClick={() => setPeople(people + 1)}>
+                + Add another person
+              </button>
+            )}
+            {people > 1 && (
+              <button type="button" className="text-link" onClick={() => setPeople(people - 1)}>
+                Remove the last one
+              </button>
+            )}
+          </div>
+        </fieldset>
         <label className="flex min-h-12 cursor-pointer items-start gap-3">
           <input type="checkbox" name="forSomeoneElse" className="mt-1 h-5 w-5 shrink-0"
             checked={forSomeoneElse} onChange={event => setForSomeoneElse(event.target.checked)} />
@@ -163,7 +197,8 @@ export default function SpotForm({ nights, canSend }: { nights: string[]; canSen
           </div>
         </fieldset>
         <fieldset id="spot-payment" tabIndex={-1} aria-describedby={errors.payment ? 'spot-payment-error' : undefined}>
-          <legend className={label}>How would you like to pay the&nbsp;$40?</legend>
+          <legend className={label}>How would you like to pay?</legend>
+          <p className="mt-1 text-ink/75">Entry is $40 for each person.</p>
           <div className="mt-2">
             {payments.map(payment => (
               <label key={payment} className="flex min-h-12 cursor-pointer items-center gap-3">

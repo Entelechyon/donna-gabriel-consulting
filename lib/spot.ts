@@ -2,6 +2,8 @@
 const isEmail = (value: string) =>
   value.length <= 254 && /^[^\s@,;:<>\\()[\]"]+@[^\s@,;:<>\\()[\]"]+\.[^\s@,;:<>\\()[\]"]+$/.test(value)
 
+export const MOST = 10 // people on one booking
+
 export const payments = [
   'Bank transfer before the night',
   'Card or cash at the door',
@@ -10,7 +12,7 @@ export const payments = [
 
 export type Spot = {
   night: string
-  guest: string
+  guests: string[] // each person's first and last name, for the roll
   forSomeoneElse: boolean
   booker: string
   email: string
@@ -20,13 +22,29 @@ export type Spot = {
   note: string
 }
 
-export type SpotErrors = Partial<Record<'night' | 'guest' | 'booker' | 'email' | 'phone' | 'payment' | 'note', string>>
+export type SpotErrors = Partial<Record<'night' | 'guests' | 'booker' | 'email' | 'phone' | 'payment' | 'note', string>>
 
 export function validateSpot(raw: Record<string, unknown>, nights: string[]) {
   const read = (field: string) => typeof raw[field] === 'string' ? (raw[field] as string).trim() : ''
-  const values: Spot = {
+  const { missingName, ...values }: Spot & { missingName: boolean } = {
     night: read('night'),
-    guest: read('guest'),
+    // Rows left completely empty are ignored. At most ten people a booking.
+    guests: (Array.isArray(raw.guests) ? raw.guests : [])
+      .map(person => {
+        const part = (key: string) => {
+          const value = person && typeof person === 'object' ? (person as Record<string, unknown>)[key] : ''
+          return typeof value === 'string' ? value.trim() : ''
+        }
+        return { first: part('first'), last: part('last') }
+      })
+      .filter(person => person.first || person.last)
+      .slice(0, MOST)
+      .map(person => `${person.first} ${person.last}`.trim()),
+    missingName: (Array.isArray(raw.guests) ? raw.guests : []).some(person => {
+      const filled = (key: string) =>
+        typeof (person as Record<string, unknown> | null)?.[key] === 'string' && ((person as Record<string, string>)[key]).trim() !== ''
+      return filled('first') !== filled('last')
+    }),
     forSomeoneElse: raw.forSomeoneElse === true,
     booker: read('booker'),
     email: read('email'),
@@ -38,7 +56,9 @@ export function validateSpot(raw: Record<string, unknown>, nights: string[]) {
   const name = (value: string) => value.length > 0 && value.length <= 100 && !/[\r\n]/.test(value)
   const errors: SpotErrors = {}
   if (!nights.includes(values.night)) errors.night = 'Choose the night you’d like to come to.'
-  if (!name(values.guest)) errors.guest = 'Enter the name of the person coming, up to 100 characters.'
+  if (!values.guests.length || missingName || !values.guests.every(name)) {
+    errors.guests = 'Enter a first and last name for each person coming.'
+  }
   if (values.forSomeoneElse && !name(values.booker)) errors.booker = 'Enter your own name, up to 100 characters.'
   if (!isEmail(values.email)) errors.email = 'Enter one email address, like alex@example.com.'
   if (values.phone.length > 40 || /[\r\n]/.test(values.phone)) {
@@ -55,7 +75,9 @@ export function spotMessage(spot: Spot) {
     'Booking request for After Hours Events',
     '',
     `Night: ${spot.night}, 7pm to 10pm`,
-    `Coming: ${spot.guest}`,
+    ...(spot.guests.length === 1
+      ? [`Coming: ${spot.guests[0]}`]
+      : [`Coming (${spot.guests.length} people):`, ...spot.guests.map((guest, index) => `${index + 1}. ${guest}`)]),
     ...(spot.forSomeoneElse ? [`Booked by: ${spot.booker}, with their permission`] : []),
     `Support worker coming too: ${spot.supportWorker ? 'Yes' : 'No'}`,
     `Paying by: ${spot.payment}`,
