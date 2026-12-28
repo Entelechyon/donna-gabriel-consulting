@@ -3,6 +3,7 @@ const isEmail = (value: string) =>
   value.length <= 254 && /^[^\s@,;:<>\\()[\]"]+@[^\s@,;:<>\\()[\]"]+\.[^\s@,;:<>\\()[\]"]+$/.test(value)
 
 export const MOST = 10 // people on one booking
+const FIRST_TIME = ' (first time)'
 
 export const payments = [
   'Bank transfer before the night',
@@ -35,11 +36,12 @@ export function validateSpot(raw: Record<string, unknown>, nights: string[]) {
           const value = person && typeof person === 'object' ? (person as Record<string, unknown>)[key] : ''
           return typeof value === 'string' ? value.trim() : ''
         }
-        return { first: part('first'), last: part('last') }
+        const isNew = person && typeof person === 'object' && (person as Record<string, unknown>).firstTime === true
+        return { first: part('first'), last: part('last'), isNew }
       })
       .filter(person => person.first || person.last)
       .slice(0, MOST)
-      .map(person => `${person.first} ${person.last}`.trim()),
+      .map(person => `${person.first} ${person.last}`.trim() + (person.isNew ? FIRST_TIME : '')),
     missingName: (Array.isArray(raw.guests) ? raw.guests : []).some(person => {
       const filled = (key: string) =>
         typeof (person as Record<string, unknown> | null)?.[key] === 'string' && ((person as Record<string, string>)[key]).trim() !== ''
@@ -56,7 +58,7 @@ export function validateSpot(raw: Record<string, unknown>, nights: string[]) {
   const name = (value: string) => value.length > 0 && value.length <= 100 && !/[\r\n]/.test(value)
   const errors: SpotErrors = {}
   if (!nights.includes(values.night)) errors.night = 'Choose the night you’d like to come to.'
-  if (!values.guests.length || missingName || !values.guests.every(name)) {
+  if (!values.guests.length || missingName || !values.guests.every(guest => name(guest.replace(FIRST_TIME, '')))) {
     errors.guests = 'Enter a first and last name for each person coming.'
   }
   if (values.forSomeoneElse && !name(values.booker)) errors.booker = 'Enter your own name, up to 100 characters.'

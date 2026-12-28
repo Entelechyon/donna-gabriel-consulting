@@ -32,9 +32,9 @@ test('the words Donna reads name the night, the guest, the helper and the paymen
   }
   // The same words pass the checks on the route that emails Donna.
   const house = spotMessage(validateSpot({ ...spot, guests: [
-    { first: 'Sam', last: 'Example' }, { first: 'Kim', last: 'Lee' }, { first: 'Jo', last: 'Tran' },
+    { first: 'Sam', last: 'Example' }, { first: 'Kim', last: 'Lee', firstTime: true }, { first: 'Jo', last: 'Tran' },
   ] }, nights).values)
-  for (const line of ['Coming (3 people):', '1. Sam Example', '2. Kim Lee', '3. Jo Tran']) assert.ok(house.includes(line), line)
+  for (const line of ['Coming (3 people):', '1. Sam Example', '2. Kim Lee (first time)', '3. Jo Tran']) assert.ok(house.includes(line), line)
   assert.deepEqual(validateEnquiry({
     name: values.booker, email: values.email, service: 'After Hours Events', onBehalf: true, message,
   }).errors, {})

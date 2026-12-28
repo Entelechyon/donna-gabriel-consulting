@@ -42,7 +42,9 @@ export default function SpotForm({ nights, canSend }: { nights: string[]; canSen
     const data = new FormData(form)
     const checked = validateSpot({
       ...Object.fromEntries(data),
-      guests: Array.from({ length: people }, (_, row) => ({ first: data.get(`first-${row}`), last: data.get(`last-${row}`) })),
+      guests: Array.from({ length: people }, (_, row) => ({
+        first: data.get(`first-${row}`), last: data.get(`last-${row}`), firstTime: data.has(`new-${row}`),
+      })),
       forSomeoneElse: data.has('forSomeoneElse'),
       supportWorker: data.get('supportWorker') === 'yes',
     }, nights)
@@ -146,6 +148,10 @@ export default function SpotForm({ nights, canSend }: { nights: string[]; canSen
                 <input id={`spot-last-${row}`} name={`last-${row}`} className="field mt-1"
                   autoComplete={row || forSomeoneElse ? 'off' : 'family-name'} aria-invalid={Boolean(errors.guests)} />
               </div>
+              <label className="col-span-2 -mt-1 flex min-h-11 cursor-pointer items-center gap-3 text-base">
+                <input type="checkbox" name={`new-${row}`} className="h-5 w-5 shrink-0" />
+                First time at After Hours
+              </label>
             </div>
           ))}
           {error('guests')}
