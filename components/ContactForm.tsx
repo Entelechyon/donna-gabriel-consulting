@@ -100,7 +100,7 @@ export default function ContactForm() {
     <form method="post" onSubmit={handleSubmit} noValidate
       onChange={() => { if (status === 'sent') setStatus('idle') }}
       className="min-w-0 rounded-[1.75rem] border-2 border-ink bg-white p-6 sm:p-8">
-      <h3 className="mb-3 text-2xl font-bold">Send Donna a message</h3>
+      <h3 className="mb-3 text-2xl font-bold">Send Donna a&nbsp;message</h3>
       <p className="mb-5">Please leave out medical, NDIS plan and card details.{' '}
         <a href="/privacy" target="_blank" rel="noopener noreferrer" className="text-link">
           Privacy (opens in a new tab)
@@ -132,10 +132,10 @@ export default function ContactForm() {
         </div>
         <label className="flex min-h-12 gap-3 items-start cursor-pointer">
           <input type="checkbox" name="onBehalf" className="mt-1 h-5 w-5 shrink-0" />
-          I’m asking for someone else with their permission (optional).
+          I’m asking for someone else with their permission&nbsp;(optional).
         </label>
         <div>
-          <label htmlFor="message" className="font-display font-semibold">Message (required, up to 3,000 characters)</label>
+          <label htmlFor="message" className="font-display font-semibold">Message (required, up to 3,000&nbsp;characters)</label>
           <textarea {...attributes('message')} rows={5} required />
           {error('message')}
         </div>
@@ -146,7 +146,7 @@ export default function ContactForm() {
       <div role="status">
         {status === 'sent' && (
           <p ref={feedback} tabIndex={-1} className="mt-4 text-green-900">
-            Thanks. Your message has been sent. This doesn’t reserve a place at an event.
+            Thanks. Your&nbsp;message&nbsp;has been sent. This&nbsp;doesn’t reserve a place at an&nbsp;event.
           </p>
         )}
         {status === 'failed' && (

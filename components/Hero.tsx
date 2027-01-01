@@ -14,11 +14,11 @@ export default function Hero() {
         <div className="pb-4 lg:pb-20">
           <p className="eyebrow">Educator, presenter and coach<span className="hidden sm:inline"> · Melbourne</span></p>
           <h1 className="mt-4 text-[2.9rem] font-extrabold sm:text-6xl lg:text-[4.6rem]">
-            Hi, I’m Donna Gabriel.
+            Hi, I’m Donna&nbsp;Gabriel.
           </h1>
           <p className="lede mt-6">
-            I’m a teacher, a performer and a social and relationship coach. I help people speak up,
-            connect and enjoy themselves, on the dance floor, one-to-one and in workshops.
+            I’m a teacher, a performer and a social and relationship coach. I&nbsp;help&nbsp;people speak up,
+            connect and enjoy themselves, on the dance floor, one-to-one and in&nbsp;workshops.
           </p>
           <div className="mt-8 flex flex-col gap-4 sm:flex-row">
             <a href="#work" className="btn btn-primary">
@@ -53,12 +53,12 @@ export default function Hero() {
         <div className="wrap flex flex-col gap-5 py-7 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
           <p>
             <span className="block font-display text-base font-semibold uppercase tracking-[0.14em] text-orange">
-              Next After Hours Event
+              Next After Hours&nbsp;Event
             </span>
             <span className="mt-1 block font-display text-2xl font-bold">
               {nextDay ? `${nextDay}, 7pm to 10pm` : afterHours.when}
             </span>
-            <span className="mt-1 block text-white/85">Oakleigh Bowling Club. $40 entry, GST included.</span>
+            <span className="mt-1 block text-white/85">Oakleigh Bowling Club. $40&nbsp;entry,&nbsp;GST&nbsp;included.</span>
           </p>
           <div className="flex flex-col gap-x-6 gap-y-1 sm:flex-row sm:items-center">
             <a href={bookHref(afterHours)} data-topic={afterHours.topic} className="btn btn-primary whitespace-nowrap">

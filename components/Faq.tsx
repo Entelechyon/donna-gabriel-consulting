@@ -1,4 +1,5 @@
 import { faqs } from '@/content/site'
+import { tidy } from '@/lib/tidy'
 
 export default function Faq() {
   return (
@@ -17,7 +18,7 @@ export default function Faq() {
                   <path d="M12 5v14M5 12h14" />
                 </svg>
               </summary>
-              <p className="max-w-[40rem] pb-5">{faq.a}</p>
+              <p className="max-w-[40rem] pb-5">{tidy(faq.a)}</p>
             </details>
           ))}
         </div>

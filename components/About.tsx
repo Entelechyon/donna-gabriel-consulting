@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import { credentials } from '@/content/site'
+import { tidy } from '@/lib/tidy'
 
 export default function About() {
   return (
@@ -19,16 +20,16 @@ export default function About() {
 
         <div>
           <p className="eyebrow">My background</p>
-          <h2 className="h2 mt-3">A teacher, a performer and a coach, all in one room</h2>
+          <h2 className="h2 mt-3">A teacher, a performer and a coach, all in one&nbsp;room</h2>
           <div className="mt-5 max-w-[38rem] space-y-4">
             <p>
-              I’m a lifelong educator, presenter, and social and relationship coach. I trained as
+              I’m a lifelong educator, presenter, and social and relationship coach. I&nbsp;trained&nbsp;as
               a drama, dance and English teacher, and I’ve spent my working life helping people
-              speak up, connect and enjoy themselves.
+              speak up, connect and enjoy&nbsp;themselves.
             </p>
             <p>
               I started After Hours Events in 2012, The Social Club in 2014 and the DGCreative Day
-              Program in 2022.
+              Program in&nbsp;2022.
             </p>
           </div>
 
@@ -36,7 +37,7 @@ export default function About() {
             {credentials.map((item) => (
               <li key={item} className="mb-2.5 flex break-inside-avoid gap-2.5 border-t border-line pt-2.5">
                 <span className="mt-[0.55em] h-2 w-2 shrink-0 rounded-full bg-teal" />
-                <span>{item}</span>
+                <span>{tidy(item)}</span>
               </li>
             ))}
           </ul>
