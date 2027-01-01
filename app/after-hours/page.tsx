@@ -75,8 +75,8 @@ export default function AfterHours() {
 
         {!square && nights.length > 0 && (
           <section id="book" aria-labelledby="book-title" className="mt-9 scroll-mt-24 border-t border-line pt-9 lg:mt-12 lg:pt-12">
-            <div className="grid items-start gap-8 lg:grid-cols-[1fr_1.2fr] lg:gap-12">
-              <div>
+            <div className="grid items-start gap-8 lg:grid-cols-[1fr_1.2fr] lg:grid-rows-[auto_1fr] lg:gap-x-12">
+              <div className="lg:col-start-1 lg:row-start-1">
                 <p className="eyebrow">Booking</p>
                 <h2 id="book-title" className="section-title mt-3">Save your spot</h2>
                 <p className="mt-4">Tell Donna which night and who’s coming. It&nbsp;takes&nbsp;about a minute. Support&nbsp;workers, family and carers can book for someone else, and one booking can name everyone from the same&nbsp;house.</p>
@@ -89,11 +89,28 @@ export default function AfterHours() {
                   ))}
                 </ul>
               </div>
-              <SpotForm nights={nights} canSend={canSend} />
+              <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+                <SpotForm nights={nights} canSend={canSend} />
+              </div>
+              <section className="reading-copy border-t border-line pt-8 lg:col-start-1 lg:row-start-2">
+                <h2>How to ask about an&nbsp;event</h2>
+                <p>Email links open a draft. You&nbsp;can&nbsp;change the words before sending. You&nbsp;can&nbsp;also copy Donna’s&nbsp;address.</p>
+                <a className="text-link" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+
+                <h2>Helping someone else&nbsp;book?</h2>
+                <p>Ask the person’s permission first. Use&nbsp;your&nbsp;own contact details. You&nbsp;can&nbsp;ask about access, places and costs without sharing their diagnosis or plan&nbsp;number.</p>
+                <a href={onBehalf} className="text-link mt-2">Email on someone’s behalf</a>
+
+                <h2>How do I&nbsp;pay?</h2>
+                <p>Check the price, what it includes and the cancellation terms with Donna before paying. Donna&nbsp;uses&nbsp;Square for card payments and Xero for invoices. Please&nbsp;don’t&nbsp;send card details by&nbsp;email.</p>
+                <h2>Can I use my NDIS&nbsp;funding?</h2>
+                <Funding />
+              </section>
             </div>
           </section>
         )}
 
+        {(square || nights.length === 0) && (
         <section className="reading-copy mt-9 border-t border-line pt-9 lg:mt-12 lg:pt-12">
           <h2>How to ask about an&nbsp;event</h2>
           <p>Email links open a draft. You&nbsp;can&nbsp;change the words before sending. You&nbsp;can&nbsp;also copy Donna’s&nbsp;address.</p>
@@ -108,6 +125,7 @@ export default function AfterHours() {
           <h2>Can I use my NDIS&nbsp;funding?</h2>
           <Funding />
         </section>
+        )}
         <p className="mt-9 border-t border-line pt-6 font-bold text-teal-deep">After Hours Events is supported by Arts Access, CASA and Impact&nbsp;SS.</p>
       </div>
     </article>
